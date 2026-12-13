@@ -1,0 +1,2633 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2e">
+<title>Collabo AI: סוכן AI לפרסום בפייסבוק</title>
+<meta name="description" content="סוכן AI לפרסום בפייסבוק. שולחים לנעם תמונה ומשפט בוואטסאפ. הוא כותב פוסט אחר לכל קבוצה בפייסבוק, מראה לכם קודם, ומפרסם רק אחרי שאמרתם כן. 4 ימי ניסיון חינם, ביטול בכל עת.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="Collabo AI: סוכן AI לפרסום בפייסבוק">
+<meta property="og:description" content="שולחים לנעם תמונה ומשפט בוואטסאפ. הוא כותב פוסט לכל קבוצה ומפרסם רק אחרי שאישרתם. 4 ימי ניסיון חינם.">
+<meta property="og:image:alt" content="Collabo AI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Varela+Round&family=Secular+One&family=Instrument+Serif:ital@0;1&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14211b;--ink-2:#3a4942;--ink-3:#5d6b64;--paper:#f7f4ee;--paper-2:#efe9df;--card:#fff;--line:#e3ddd2;--blue:#5AB4E8;--blue-deep:#1d6fa3;--yellow:#F4D853;--green:#0f7a4d;--green-hover:#0b6640;--green-deep:#0b3d2e;--green-soft:#d7f0e3;--wa:#25d366;--wa-deep:#128c4e;--wa-bubble:#dcf8c6;--fb:#1877f2;--amber-soft:#fff2d6;--amber-ink:#6b4a0e;--rose:#b23b3b;--radius:16px;--shadow:0 10px 30px rgba(20,33,27,.10);--max:1080px;--navy:#12324a;--navy-2:#1b4a6b;--navy-ink:#3a536a;--navy-3:#5f7487;--sky:#5AB4E8;--sky-soft:#eaf5fd;--sky-line:#cfe2f1;--sun:#F5C54F;--sun-hover:#eab933;--sun-soft:#fff6dc;--sun-line:#f0e2b4;--sun-ink:#8a5d00;--mint:#7FD6B0;--mint-deep:#1f8a66;--mint-soft:#e4f6ee;--mint-line:#cfe9dd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;overflow-x:hidden;padding-bottom:var(--bar-h,0px)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1, h2, h3{line-height:1.2;font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(26px,6.4vw,40px);margin-bottom:12px}
+h2+.lead{margin-top:4px}
+.lead{font-size:18px;color:var(--ink-2);max-width:620px}
+section{padding:56px 0}
+@media(min-width:800px){
+  section{padding:84px 0}
+}
+:focus-visible{outline:3px solid var(--blue-deep);outline-offset:3px;border-radius:6px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 26px;border-radius:999px;font:inherit;font-weight:700;font-size:18px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-hover)}
+.btn-wa{background:#fff;color:var(--wa-deep);border-color:var(--wa-deep)}
+.btn-wa:hover{background:#f1fbf5}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-block{width:100%}
+.js-wa[hidden]{display:none !important}
+/* top bar */
+.top .wrap{display:flex;align-items:center}
+.top img{height:44px;width:auto}
+.top .brand{display:flex;align-items:center;text-decoration:none;font-weight:900;font-size:22px;color:var(--blue-deep)}
+.top a.tel{font-weight:700;color:var(--green);text-decoration:none;font-size:15px}
+/* hero */
+.hero{padding:28px 0 40px}
+.hero .wrap{display:grid;gap:28px}
+.hero h1{font-size:clamp(32px,8.6vw,46px);margin-bottom:14px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.hero .lead{margin-bottom:22px}
+.cta-row{display:flex;flex-direction:column;gap:12px;max-width:440px}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:15px;color:var(--ink-2)}
+.trust li{position:relative;padding-inline-start:22px}
+.trust li:before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:14px;height:8px;border-inline-start:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg) scaleX(-1);transform-origin:center}
+@media(min-width:900px){
+  .hero{padding:56px 0 64px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .cta-row{flex-direction:row;max-width:none}
+  .cta-row .btn{min-width:210px}
+}
+/* phone demo */
+.phone-wrap{display:flex;flex-direction:column;align-items:center}
+.phone{position:relative}
+.phone:before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:96px;height:22px;background:#111;border-radius:12px;z-index:3}
+.screen{background:#e5ddd5;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.screen:before{content:"";position:absolute;inset:0;opacity:.35;background-image:radial-gradient(#c9bfb3 1px,transparent 1px);background-size:14px 14px;pointer-events:none}
+.wa-head{background:#075e54;color:#fff;padding:32px 14px 10px;display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.wa-head .av{width:36px;height:36px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-weight:900;color:#053}
+.wa-head b{display:block;font-size:15px;line-height:1.2}
+.wa-head small{opacity:.85;font-size:12px}
+.chat{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:7px;position:relative;z-index:1}
+.chat::-webkit-scrollbar{display:none}
+.msg{max-width:88%;padding:8px 11px;font-size:14px;line-height:1.45;animation:pop .35s ease-out;white-space:pre-line}
+.msg.agent{background:#fff;align-self:flex-start}
+.msg.me{background:var(--wa-bubble);align-self:flex-end}
+.msg .t{display:block;text-align:left;font-size:10px;margin-top:3px}
+.msg.photo .ph{margin-bottom:6px;position:relative;overflow:hidden}
+.msg.photo .ph:after{content:"";position:absolute;left:14px;right:14px;bottom:16px;height:34px;background:linear-gradient(#f2ede4,#cfc6b8);border-radius:4px;box-shadow:0 -20px 0 -6px #6b5238}
+.msg .card{background:#fff;border:1px solid #d6dae0;border-radius:8px;padding:8px;font-size:12px;line-height:1.4;margin-bottom:6px;color:#222}
+.msg .card b{display:block;font-size:12px;margin-bottom:3px}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:4px;animation:pop .35s ease-out}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8a9;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.wa-foot{display:flex;gap:8px;align-items:center;position:relative;z-index:2}
+.wa-foot span{flex:1;background:#fff;font-size:13px}
+.wa-foot i{border-radius:50%}
+.demo-tag{text-align:center;color:var(--ink-3);font-size:13px;margin-top:12px;max-width:320px}
+/* pain */
+/* steps */
+.step{position:relative}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;border-radius:50%;font-weight:900}
+.step h3{margin-bottom:6px}
+.step p{color:var(--ink-2)}
+/* numbers */
+.num b{display:block;line-height:1.1;color:var(--blue-deep);font-weight:900}
+.num span{display:block;margin-top:6px;color:var(--ink-2)}
+/* samples */
+.fbpost{font-size:15px;line-height:1.55}
+.fbpost .h{display:flex}
+.fbpost .h i{border-radius:50%;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900;flex:none}
+.fbpost .h b{display:block;line-height:1.2}
+.fbpost .body{white-space:pre-line}
+.note{margin-top:18px;color:var(--ink-3);font-size:14px}
+/* control */
+/* plans */
+.plans{display:grid;margin-top:28px}
+.plan2{padding:26px 22px;position:relative;display:flex;flex-direction:column}
+.plan2 h3{font-size:22px}
+.plan2 .amount{font-size:46px;font-weight:900;line-height:1;margin:10px 0 4px}
+.plan2 .amount small{font-size:17px;font-weight:500}
+.plan2 .amount-text{font-size:28px;padding:9px 0}
+.plan2 .for{color:var(--ink-3);font-size:15px;min-height:44px}
+.plan2 ul{list-style:none;margin:16px 0 22px;display:grid;gap:10px;flex:1}
+.plan2 li{padding-inline-start:26px;position:relative;font-size:16px;color:var(--ink-2)}
+.plan2 li:before{content:"✓";position:absolute;inset-inline-start:0;color:var(--green);font-weight:900}
+.plan2.best{border-color:var(--green-deep)}
+.plan2.best .btn-primary{background:var(--wa);color:#05301b}
+.badge{position:absolute;top:-13px;inset-inline-start:22px;font-weight:900;border-radius:999px;padding:4px 14px;font-size:14px}
+.fine-print{margin-top:18px;color:var(--ink-3);font-size:14px}
+@media(min-width:900px){
+  .plans{grid-template-columns:repeat(3,1fr);align-items:stretch}
+}
+/* price */
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.faq-list{margin-top:26px;display:grid;max-width:820px}
+summary{cursor:pointer;list-style:none;min-height:56px;padding:14px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:26px;font-weight:400;flex:none;line-height:1}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 16px;color:var(--ink-2)}
+/* final / form */
+.final{color:#fff}
+.final-grid{display:grid;gap:28px}
+.form{background:var(--paper);color:var(--ink);border-radius:22px;padding:24px 20px}
+.form h3{font-size:22px;margin-bottom:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.field label small{font-weight:400;color:var(--ink-3)}
+.field input{width:100%;min-height:56px;padding:12px 14px;border:2px solid #cfc8bb;border-radius:12px;font:inherit;font-size:18px;background:#fff;color:var(--ink)}
+.field input:focus{outline:none;border-color:var(--blue-deep);box-shadow:0 0 0 3px rgba(29,111,163,.2)}
+.field.bad input{border-color:var(--rose)}
+.err{display:none;color:var(--rose);font-size:14px;font-weight:700;margin-top:4px}
+.field.bad .err{display:block}
+.form .btn{margin-top:4px}
+.micro{margin-top:12px;font-size:14px;color:var(--ink-3);text-align:center}
+.or{display:flex;align-items:center;gap:12px;color:var(--ink-3);font-size:14px;margin:16px 0}
+.or:before, .or:after{content:"";flex:1;height:1px;background:var(--line)}
+.ok{display:none;text-align:center;padding:10px 4px}
+.ok h3{color:var(--green);font-size:24px}
+.ok p{margin-top:8px;color:var(--ink-2)}
+.form.sent form{display:none}
+.form.sent .ok{display:block}
+.fail{display:none;background:#fde8e8;color:#7a1f1f;border-radius:10px;padding:12px;font-weight:700;margin-top:10px;font-size:15px}
+@media(min-width:900px){
+  .final-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .form{padding:30px}
+}
+footer{padding:26px 0 30px;color:var(--ink-3);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-direction:column;gap:6px}
+/* sticky bar (mobile) */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;gap:10px;box-shadow:0 -6px 20px rgba(0,0,0,.08);transition:transform .25s}
+.bar .btn{flex:1;min-height:52px;font-size:17px;padding:10px 14px}
+.bar.off{transform:translateY(110%)}
+@media(max-width:899px){
+  .bar{display:flex}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+/* ===== clean system, same language as the hero: warm paper, big headings with a yellow marker,
+   short text next to a big visual. No boxed cards, no colour stripes. ===== */
+h2 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(245,197,79,.8) 62%)}
+#price, .faq, #how, .final{background:var(--paper);color:var(--ink)}
+#price, .faq{background:#fff}
+section{border:0}
+/* pain */
+.fbq{transform:none;box-shadow:0 22px 50px rgba(18,50,74,.16);border-color:#e3e6ea}
+.demo-tag.dark{color:var(--ink-3)}
+/* how: three columns of mockups, no boxes */
+.step{background:none;border:0 !important;box-shadow:none;padding:0;border-radius:0}
+.step:before{width:42px;height:42px;font-size:20px;margin-bottom:12px;background:var(--ink) !important;color:#fff !important}
+.step h3{font-size:23px}
+.step p{font-size:17px;margin-bottom:18px}
+.mini{border:0;box-shadow:0 22px 50px rgba(18,50,74,.16)}
+.mini-head{background:#075e54}
+/* numbers: plain typography, hairlines */
+.num{background:none;border:0;box-shadow:none;border-radius:0;text-align:start;padding:14px 4px;border-top:2px solid var(--ink)}
+.num b{font-size:40px}
+.num span{font-size:16px}
+.num:nth-child(3n+1) b, .num:nth-child(3n+2) b, .num:nth-child(3n) b{color:var(--ink)}
+@media(min-width:800px){
+  .num{padding-inline-end:18px}
+}
+/* samples */
+.fbpost{border-color:#e3e6ea}
+/* control */
+.mini.big{box-shadow:0 22px 50px rgba(18,50,74,.16)}
+/* price: three clean plans, one highlighted by colour of the brand CTA */
+.plans{gap:22px}
+.plan2{background:#fff;border:1px solid #e3e6ea !important;box-shadow:none;border-radius:22px}
+.plan2.best{background:#fff;color:var(--ink)}
+.plan2.best h3, .plan2.best .amount{color:var(--ink)}
+.plan2.best .amount small, .plan2.best .for{color:var(--ink-3)}
+.plan2.best li{color:var(--ink-2)}
+.plan2.best li:before{color:var(--mint-deep)}
+.plan2.best .btn-primary, .plan2.best .btn-primary:hover{background:var(--green);color:#fff}
+.plan2.best .btn-primary:hover{background:var(--green-hover)}
+.badge{background:var(--yellow);color:var(--ink)}
+.plan2 .btn-ghost{background:#fff;color:var(--green);border-color:var(--green)}
+.plan2 .btn-ghost:hover{background:#eef7f2}
+/* faq: plain lines */
+details{border:0;border-bottom:1px solid #e3e6ea;border-radius:0;padding:0}
+details[open]{background:none;box-shadow:none}
+.faq-list{gap:0}
+/* final: light, form is the only card */
+.final h2{color:var(--ink)}
+.final .lead{color:var(--ink-2)}
+.form{box-shadow:0 22px 50px rgba(18,50,74,.14)}
+.final .btn-primary{background:var(--green);color:#fff}
+.final .btn-primary:hover{background:var(--green-hover)}
+.form .btn-primary{background:var(--green);color:#fff}
+.after-cta{margin-top:34px}
+/* layout of the visual blocks */
+.fbq{width:100%;max-width:400px;color:var(--ink)}
+.fbq .cm{border-top:1px solid #e4e6ea;margin-top:10px;padding-top:10px;font-size:14px;color:#3a3b3c}
+.fbq .cm span{font-weight:700;margin-inline-end:6px}
+.mini{background:#fff;border-radius:18px;overflow:hidden}
+.mini-head{color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.mini-head i{width:30px;height:30px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-style:normal;font-weight:900;color:#053;flex:none}
+.mini-head b{font-size:14px}
+.mini-chat{background:#ece5dd;padding:12px 10px;display:flex;flex-direction:column;gap:7px;min-height:170px}
+.mini-chat .msg{animation:none;max-width:92%;font-size:14px}
+.mini .card{font-size:12.5px}
+.mini.big{width:100%;max-width:420px}
+.mini.big .mini-chat{min-height:0;padding:16px 12px}
+/* story chapters */
+.chap{display:grid;gap:26px;margin-top:64px;align-items:center}
+.chap-text .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;font-weight:900;font-size:20px;margin-bottom:14px}
+.chap-text h3{font-size:clamp(25px,6vw,34px);margin-bottom:12px;line-height:1.2}
+.chap-text p{font-size:18px;color:var(--ink-2);max-width:480px}
+.chap-visual{display:flex;flex-direction:column;align-items:center}
+.chap .mini.big{max-width:430px}
+@media(min-width:900px){
+  .chap{grid-template-columns:1fr 1fr;gap:70px;margin-top:96px}
+  .chap.flip .chap-text{order:2}
+}
+.rep{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #eef0f2;font-size:14px}
+.rep em{font-style:normal;font-weight:900}
+.rep.bad em{color:var(--rose)}
+/* comparison */
+.cmp{margin-top:30px}
+.cmp-row{display:grid;grid-template-columns:1.1fr 1.2fr 1.2fr 1.4fr;gap:0;border-bottom:1px solid #e3e6ea}
+.cmp-row>div{padding:16px 14px;font-size:16px;color:var(--ink-2)}
+.cmp-row .lab{font-weight:900;color:var(--ink)}
+.cmp-head>div{font-weight:900;color:var(--ink);font-size:17px;border-bottom:2px solid var(--ink)}
+.cmp-note{margin-top:20px;color:var(--ink-2);font-size:17px;max-width:680px}
+@media(max-width:799px){
+  .cmp-row>div{padding:5px 0}
+  .cmp-row .lab{font-size:19px;padding-bottom:8px}
+  .cmp-row>div[data-l]:before{font-weight:700;color:var(--ink-3)}
+  .cmp-row .us{padding:8px 10px;border-radius:8px;margin-top:4px}
+  .cmp-row .us:before{color:var(--ink)}
+}
+/* annotated post */
+.count{margin-top:12px;font-size:14px;color:var(--ink-3)}
+.anno-list{list-style:none;display:grid;gap:14px;counter-reset:a}
+.anno-list li{position:relative;padding-inline-start:40px;font-size:17px;color:var(--ink-2)}
+.anno-list li:before{content:attr(data-n);position:absolute;inset-inline-start:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.anno-list b{color:var(--ink)}
+/* facebook-feed mockup with Noam's notes */
+/* ===== Facebook look, taken from the captured facebook.com CSS (HAR) =====
+   text #0A1317, secondary #5D6C7B, divider #DDE2E8, blue #0064E0, card radius 16px,
+   photo radius 12px, button radius 22px, font stack: Segoe UI Historic, Segoe UI, Helvetica, Arial */
+.fbpost{font-family:"Segoe UI Historic","Segoe UI",Helvetica,Arial,sans-serif}
+.fbpost{background:#fff;border:0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.1),0 0 0 1px rgba(10,19,23,.06);padding:12px 16px 0;color:#0A1317}
+.fbpost .h i{background:linear-gradient(135deg,#0064E0,#2694FE);width:40px;height:40px}
+.fbpost .h b{font-size:15px;font-weight:600;color:#0A1317}
+.fbpost .h small{color:#5D6C7B;font-size:13px}
+.fbpost .body{font-size:15px;line-height:1.4;color:#0A1317}
+.fbact{display:flex;justify-content:space-around;margin:12px -16px 0;padding:0 16px;border-top:1px solid #DDE2E8}
+.fbact span{flex:1;text-align:center;padding:9px 0;font-size:14px;font-weight:600;color:#5D6C7B}
+/* facebook group page (mobile layout) with Noam's notes */
+.fbsearch{flex:1;background:#F0F2F5;border-radius:22px;padding:8px 14px;font-size:14px;color:#5D6C7B}
+.rules{margin:6px 0 0;padding-inline-start:22px;display:grid;gap:4px}
+/* animated Facebook walk-through */
+.fbmov{width:100%;color:#0A1317;font-family:"Segoe UI Historic","Segoe UI",Helvetica,Arial,sans-serif;position:relative}
+.fbmov .fbsearch{color:#0A1317;min-height:36px;display:flex;align-items:center}
+.fbmov .fbsearch:empty:before, .fbmov .fbsearch.ph:before{content:"חיפוש בקבוצות";color:#5D6C7B}
+.fbmov .caret{display:inline-block;width:2px;height:16px;background:#0064E0;margin-inline-start:2px;animation:cur 1s steps(1) infinite}
+@keyframes cur{50%{opacity:0}}
+.fbscroll{transition:transform .9s ease}
+.fbscr{animation:scrin .35s ease-out}
+@keyframes scrin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fbfilters{display:flex;gap:6px;padding:8px 10px 0}
+.fbfilters span{background:#E4E6EB;border-radius:22px;padding:6px 13px;font-size:13px;font-weight:600}
+.fbfilters .on{background:#E7F0FD;color:#0064E0}
+.fbres{display:grid;gap:6px;padding:8px 10px 6px}
+.fbres-c{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.1);padding:6px 12px;display:flex;align-items:center;gap:10px;position:relative}
+.fbres-c i{width:52px;height:52px;border-radius:12px;flex:none;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:21px}
+.fbres-c div{flex:1;min-width:0}
+.fbres-c b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.fbres-c small{color:#5D6C7B;font-size:13px}
+.fbres-c.cur{box-shadow:0 0 0 3px #F5C54F,0 6px 18px rgba(0,0,0,.12);transform:scale(1.015)}
+.fbres-c .st{position:absolute;top:-10px;inset-inline-start:14px;background:#F5C54F;color:#3a2d00;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;display:none}
+.fbres-c.cur .st{display:block}
+.fbsum{margin:0 10px 8px;background:#e4f6ee;color:#0f5e44;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.fbsrch{padding:10px;color:#5D6C7B;font-size:14px;display:flex;align-items:center;gap:8px}
+.fbsrch .dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5D6C7B;margin-inline-end:3px;animation:blink 1.2s infinite}
+.fbsrch .dots i:nth-child(2){animation-delay:.2s}
+.fbsrch .dots i:nth-child(3){animation-delay:.4s}
+.fbmov mark{background:transparent;transition:background .4s}
+@media(prefers-reduced-motion:reduce){
+  .fbmov *{animation:none !important;transition:none !important}
+}
+/* ===== real-looking Facebook app shell (phone + status bar + app bar + tab bar) ===== */
+.fbmov{background:none;box-shadow:none;border-radius:0;overflow:visible;max-width:380px}
+.fbapp{width:100%;max-width:380px;font-family:"Segoe UI Historic","Segoe UI",Helvetica,Arial,sans-serif;color:#0A1317}
+.fbscreen{background:#fff;overflow:hidden;position:relative}
+.fbstat{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 4px;font-size:13px;font-weight:700;background:#fff;direction:ltr}
+.fbstat .sb{display:flex;gap:5px;align-items:center}
+.fbstat i{display:block;background:#0A1317;border-radius:2px}
+.fbstat .sg{width:15px;height:9px;clip-path:polygon(0 100%,0 70%,25% 70%,25% 100%,35% 100%,35% 45%,60% 45%,60% 100%,70% 100%,70% 0,100% 0,100% 100%)}
+.fbstat .sw{width:13px;height:9px;border-radius:50% 50% 2px 2px}
+.fbstat .bt{width:22px;height:10px;border-radius:3px}
+.fbappbar{display:flex;align-items:center;gap:10px;background:#fff;padding:6px 12px 8px;border-bottom:1px solid #DDE2E8}
+.fbappbar .ico{width:19px;height:19px;color:#0A1317}
+.fbback .ico{width:22px;height:22px;color:#0A1317}
+.fbback{flex:none;display:grid;place-items:center;width:30px;height:36px}
+.fbmov .fbsearch{flex:1;background:#F0F2F5;border-radius:22px;padding:0 14px;font-size:14.5px}
+.fbarea{overflow:hidden;position:relative;background:#F0F2F5}
+.pav{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:block}
+.pav svg{width:100%;height:100%;display:block}
+.fbpost .h i.pav{background:none}
+.fbpost .h i.pav{font-style:normal}
+.gimg{flex:none;width:44px;height:44px;border-radius:12px;overflow:hidden;display:block}
+.gimg svg{width:100%;height:100%;display:block}
+.fbres-c i{display:none}
+/* no black bezel around the Facebook app mockups */
+.fbapp{background:#fff;padding:0;border-radius:32px;box-shadow:0 22px 50px rgba(18,50,74,.18),0 0 0 1px rgba(10,19,23,.08)}
+.fbscreen{border-radius:32px}
+/* no black frames on any mockup */
+.phone{background:#fff;padding:0;border-radius:32px;box-shadow:0 22px 50px rgba(18,50,74,.18),0 0 0 1px rgba(10,19,23,.08)}
+.phone:before{display:none}
+.screen{border-radius:32px}
+.wa-head{padding-top:16px}
+/* join flow: membership state, admin questions sheet */
+.fbscrim{position:absolute;inset:0;background:rgba(10,19,23,.45);opacity:0;pointer-events:none;transition:opacity .35s;z-index:5}
+.fbscrim.on{opacity:1}
+.fbsheet{position:absolute;inset-inline:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:8px 16px 18px;z-index:6;transform:translateY(105%);transition:transform .45s ease;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.fbsheet.on{transform:none}
+.fbsheet .grab{width:38px;height:4px;border-radius:2px;background:#CCD3DB;margin:0 auto 6px}
+.shead{display:flex;align-items:center;justify-content:space-between;padding:4px 0 10px;border-bottom:1px solid #DDE2E8;margin-bottom:10px}
+.shead h5{font-size:17px;font-weight:700;color:#0A1317;flex:1;text-align:center}
+.sx{width:32px;height:32px;border-radius:50%;background:#E4E6EB;display:grid;place-items:center;font-size:22px;line-height:1;color:#0A1317}
+.ssend{min-width:32px;background:#E4E6EB;color:#8a929b;border-radius:22px;padding:7px 14px;font-size:14px;font-weight:700;transition:all .25s}
+.ssend.ready{background:#0064E0;color:#fff}
+.ssend.press{transform:scale(.94);box-shadow:0 0 0 4px rgba(0,100,224,.3)}
+.sbody{overflow:hidden}
+.qq{margin-bottom:10px}
+.qq label{display:block;font-size:14px;font-weight:600;color:#0A1317;margin-bottom:5px}
+.qq .ta{min-height:54px;border:1px solid #CCD3DB;border-radius:12px;padding:9px 12px;font-size:14.5px;background:#fff;color:#0A1317;line-height:1.4}
+.qq .ta.focus{border-color:#0064E0;box-shadow:0 0 0 2px rgba(0,100,224,.2)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{display:flex;align-items:center;gap:7px;border:1px solid #CCD3DB;border-radius:12px;padding:8px 12px;font-size:14px;background:#fff}
+.rd{width:16px;height:16px;border-radius:50%;border:2px solid #98A2AE;display:inline-block;position:relative}
+.opt.on{border-color:#0064E0;background:#E7F0FD}
+.opt.on .rd{border-color:#0064E0}
+.opt.on .rd:after{content:"";position:absolute;inset:2px;border-radius:50%;background:#0064E0}
+/* live WhatsApp intro */
+.walive{height:450px;overflow:hidden;position:relative;padding:12px 10px}
+.waslide .msg{animation:pop .35s ease-out;max-width:92%}
+.waslide .typing{align-self:flex-start}
+/* post preview image + enlarge viewer */
+.imgmsg{position:relative;margin:-2px -4px 6px}
+.thumb{width:290px;max-width:100%;border-radius:10px;overflow:hidden;pointer-events:none}
+.thumb .fbpost{font-size:10.5px;padding:8px 10px 0;border-radius:10px;box-shadow:0 0 0 1px rgba(10,19,23,.12)}
+.thumb .fbpost .h{gap:7px;margin-bottom:6px}
+.thumb .fbpost .h b{font-size:11.5px}
+.thumb .fbpost .h small{font-size:10px}
+.thumb .pav{width:26px;height:26px}
+.thumb .fbpost .h i.pav{width:26px;height:26px}
+.thumb .fbpost .body{font-size:10.5px;line-height:1.35}
+.thumb .fbact{margin:7px -10px 0}
+.thumb .fbact span{padding:5px 0;font-size:10px}
+.thumb mark, .viewer mark{background:transparent;color:inherit;position:relative}
+.thumb mark:after{display:none}
+.imgmsg .tap{position:absolute;top:46%;inset-inline-start:46%;width:38px;height:38px;border-radius:50%;background:rgba(0,100,224,.28);border:2px solid rgba(0,100,224,.6);opacity:0;transform:scale(.4)}
+.imgmsg .tap.on{animation:tapr .8s ease-out}
+@keyframes tapr{0%{opacity:0;transform:scale(.4)}30%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chips span{background:#fff6dc;border:1px solid #f0e2b4;border-radius:999px;padding:2px 9px;font-size:12px;color:#6b4a0e}
+.viewer{position:absolute;inset:0;background:rgba(10,19,23,.78);opacity:0;pointer-events:none;transition:opacity .35s;z-index:6;display:flex;flex-direction:column}
+.viewer.on{opacity:1}
+.vbar{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;font-size:14px;background:rgb(18,26,30)}
+.vx{font-size:26px;line-height:1}
+.vbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 14px 14px;transform:scale(.88);transition:transform .45s ease}
+.viewer.on .vbody{transform:none}
+.vbody .fbpost{width:100%;max-width:330px;font-size:15px}
+.vbody .fbpost .body{font-size:15px}
+.viewer mark{border-radius:4px;padding:0 2px;transition:background .4s}
+.viewer mark.on{background:rgba(245,197,79,.75);color:#0A1317}
+.viewer mark.on:after{content:attr(data-n);position:absolute;top:-9px;inset-inline-start:-6px;width:16px;height:16px;border-radius:50%;background:#0A1317;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;line-height:1}
+.anno-list li{padding-block:4px;border-radius:10px;transition:background .35s}
+.anno-list li.lit{background:rgba(245,197,79,.4)}
+.pphoto{margin:10px -16px 0;height:150px;overflow:hidden}
+.pphoto svg{width:100%;height:100%;display:block}
+.thumb .pphoto{margin:7px -10px 0;height:84px}
+.vbody .pphoto{height:130px}
+/* WhatsApp bubbles: time + ticks, image-with-caption bubble */
+.mini .msg .t{display:flex;justify-content:flex-end;align-items:center;gap:3px;font-size:10.5px;color:#7a8791;margin-top:2px;direction:ltr}
+.mini .msg.me .t{color:#5a7a5a}
+.tk{width:15px;height:10px}
+.msg.imgb{padding:4px 4px 6px}
+.msg.imgb .imgmsg{margin:0 0 5px}
+.msg.imgb .thumb{border-radius:8px}
+/* no-jump rules for the Facebook walk-through */
+.fbscroll{position:relative}
+.fbres-c.hid{opacity:0;transform:translateY(8px)}
+.fbres-c.in{animation:none}
+.fbsum{animation:none;transition:opacity .5s ease}
+.fbsum.hid{opacity:0}
+.datechip{align-self:center;background:rgba(255,255,255,.92);color:#54656f;font-size:11.5px;padding:3px 11px;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .35s ease-out}
+/* one size for every WhatsApp mockup: same width, height, header and input bar as the hero phone */
+.phone-wrap{width:100%}
+.phone{width:100%;max-width:380px}
+.wa-live{width:380px;max-width:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:32px;background:#fff;box-shadow:0 22px 50px rgba(18,50,74,.18),0 0 0 1px rgba(10,19,23,.08)}
+.wa-live .mini-head{padding:16px 14px 10px;gap:10px;flex:none}
+.wa-live .mini-head i{width:36px;height:36px}
+.wa-live .mini-head b{font-size:15px}
+.wa-live .walive{flex:1;height:auto;min-height:0;padding:12px 10px}
+.wa-live .wa-foot{flex:none;position:relative;z-index:2}
+.wa-live.big{max-width:380px}
+.chap .mini.big.wa-live{max-width:380px}
+/* site header + footer */
+section[id]{scroll-margin-top:76px}
+.top{position:sticky;top:0;z-index:70;background:rgba(247,244,238,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top .wrap{height:64px;gap:18px}
+.top .nav{display:none}
+.top-act{display:flex;align-items:center;gap:14px}
+.top .btn-sm, .site-foot .btn-sm{min-height:42px;padding:8px 20px;font-size:15px}
+.top-act .btn-sm{display:none}
+.menu-btn{width:44px;height:44px;border:0;background:#E9E3D8;border-radius:12px;cursor:pointer;display:grid;place-items:center}
+.menu-btn span, .menu-btn span:before, .menu-btn span:after{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;position:relative;content:"";transition:transform .25s,background .25s}
+.menu-btn span:before{position:absolute;top:-6px}
+.menu-btn span:after{position:absolute;top:6px}
+.top.open .menu-btn span{background:transparent}
+.top.open .menu-btn span:before{top:0;transform:rotate(45deg)}
+.top.open .menu-btn span:after{top:0;transform:rotate(-45deg)}
+.top.open .nav{display:flex;flex-direction:column;position:absolute;inset-inline:0;top:100%;background:#fff;padding:8px 20px 18px;box-shadow:0 18px 30px rgba(18,50,74,.14);border-top:1px solid var(--line)}
+.top.open .nav a{padding:14px 4px;font-size:18px;font-weight:700;border-bottom:1px solid #eee7da;text-decoration:none;color:var(--ink)}
+@media(min-width:1100px){
+  .top .nav{display:flex;gap:6px}
+  .top .nav a{padding:8px 14px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;color:var(--ink-2);transition:background .2s,color .2s}
+  .top .nav a:hover{background:#ece6db;color:var(--ink)}
+  .top .nav a.on{color:var(--green);background:#e8f2ec}
+  .top-act .btn-sm{display:inline-flex}
+  .menu-btn{display:none}
+}
+.site-foot{padding:46px 0 26px;font-size:15px}
+.foot-grid{display:grid;gap:30px}
+.fcol{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.fcol b{color:var(--ink);font-size:16px;margin-bottom:2px}
+.fcol a:not(.btn):not(.brand){color:var(--ink-2);text-decoration:none}
+.fcol a:not(.btn):not(.brand):hover{color:var(--green);text-decoration:underline}
+.fcol .brand{display:flex;align-items:center;text-decoration:none;font-weight:900;font-size:22px;color:var(--blue-deep)}
+.fcol p{max-width:300px}
+.wa-link{font-weight:700;color:var(--green) !important}
+.foot-base{display:flex;flex-direction:column;gap:6px;margin-top:30px;padding-top:18px;border-top:1px solid #ddd4c4;color:var(--ink-3);font-size:13.5px}
+@media(min-width:800px){
+  .foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+  .foot-base{flex-direction:row;justify-content:space-between}
+}
+/* footer layout (beats the older "footer .wrap" rule) */
+.site-foot .wrap.foot-grid{display:grid;grid-template-columns:1fr;gap:30px}
+.site-foot .wrap.foot-base{display:flex;flex-direction:column;gap:6px}
+@media(min-width:800px){
+  .site-foot .wrap.foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+  .site-foot .wrap.foot-base{flex-direction:row;justify-content:space-between;gap:24px}
+}
+/* four numbers */
+.n4{display:grid;grid-template-columns:1fr;gap:0;margin-top:30px}
+.n4c{padding:22px 4px}
+.n4c .big{display:block;font-size:clamp(40px,11vw,56px);line-height:1.05;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.n4c strong{display:block;margin-top:10px;font-size:18px;color:var(--ink);line-height:1.3}
+.n4c small{display:block;margin-top:6px;font-size:14px;color:var(--ink-3);line-height:1.45}
+.n4c:nth-child(1) .big{color:var(--blue-deep)}
+.n4c:nth-child(2) .big{color:#b27d00}
+.n4c:nth-child(3) .big{color:var(--green)}
+.n4note{margin-top:22px;font-size:14px;max-width:760px}
+@media(min-width:800px){
+  .n4{grid-template-columns:repeat(4,1fr);gap:28px}
+  .n4c{padding-inline-end:6px}
+}
+/* header order (RTL): menu on the right, logo on the left */
+.top .wrap{justify-content:flex-start}
+@media(min-width:1100px){
+  .top .nav{flex:0 1 auto;justify-content:flex-start;margin-inline-end:auto}
+  .top .top-act{margin-inline-start:0}
+  .top .brand{margin-inline-start:18px}
+}
+.top .wrap{position:relative}
+/* ===== mobile: hero + comparison ===== */
+:root{--mock-h:560px}
+@media(max-width:600px){
+  :root{--mock-h:500px}
+}
+.phone{height:var(--mock-h)}
+.wa-live{height:var(--mock-h)}
+.fbarea{height:calc(var(--mock-h) - 86px)}
+@media(max-width:700px){
+  .hero{padding:16px 0 26px}
+  .hero .wrap{gap:22px}
+  .hero h1{font-size:clamp(30px,8.4vw,38px)}
+  .hero .lead{font-size:17px;margin-bottom:18px}
+  .trust{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;font-size:14px;margin-top:14px}
+  .demo-tag{margin-top:10px}
+}
+.cmp-tabs{display:none}
+@media(max-width:799px){
+  .cmp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:22px;background:#E9E3D8;border-radius:999px;padding:5px}
+  .cmp-tabs button{border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;color:var(--ink-2);padding:11px 8px;border-radius:999px;cursor:pointer;min-height:44px}
+  .cmp-tabs button.on{box-shadow:0 2px 8px rgba(18,50,74,.14)}
+  .cmp{margin-top:14px}
+  .cmp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-bottom:1px solid #e3e6ea}
+  .cmp-head{display:grid;padding:0 0 6px;border-bottom:2px solid var(--ink)}
+  .cmp-head>div{padding:6px 4px;border:0;font-size:15px;background:none}
+  .cmp-head>div:first-child{display:none}
+  .cmp-head .us{padding:6px 10px}
+  .cmp-row>.lab{grid-column:1/-1;font-size:17px;padding:0 0 2px}
+  .cmp-row>div:not(.lab){padding:9px 10px;border-radius:10px;background:#fff;font-size:14.5px;line-height:1.4}
+  .cmp-row>div[data-l]:before{content:none}
+  .cmp-row .us{margin:0;font-weight:700}
+  .cmp.show-1 .cmp-head>div:nth-child(3), .cmp.show-1 .cmp-row>div:nth-child(3){display:none}
+  .cmp.show-2 .cmp-head>div:nth-child(2), .cmp.show-2 .cmp-row>div:nth-child(2){display:none}
+}
+/* mobile hero order: headline, text, phone mockup, then the button and the list */
+@media(max-width:899px){
+  .hero .wrap{display:flex;flex-direction:column;gap:0}
+  .hero .wrap>div:first-child{display:contents}
+  .hero h1{order:1}
+  .hero .lead{order:2;margin-bottom:22px}
+  .hero .phone-wrap{order:3;margin-bottom:24px}
+  .hero .cta-row{order:4;width:100%}
+  .hero .trust{order:5}
+}
+/* real Facebook post look */
+.fbpost .h{align-items:flex-start;gap:10px;margin-bottom:10px}
+.fbpost .h .hn{flex:1;min-width:0}
+.fbpost .h .hn b{font-size:15px;font-weight:600;color:#050505;line-height:1.2}
+.fbpost .h .hn small{display:flex;align-items:center;gap:4px;color:#65676B;font-size:13px;margin-top:2px}
+.fi{width:16px;height:16px;flex:none}
+.fi.g{width:12px;height:12px}
+.fi.dots{width:22px;height:22px;color:#65676B;margin-top:4px}
+.pav{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.fbact span{display:flex;align-items:center;justify-content:center;gap:6px}
+.fbact .fi{width:18px;height:18px}
+.thumb .fbact .fi{width:12px;height:12px}
+.thumb .fi.dots{width:14px;height:14px}
+.thumb .fi.g{width:8px;height:8px}
+.thumb .fbpost .h .hn small{font-size:9.5px}
+.vbody .fbpost{box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.gimg{box-shadow:0 0 0 1px rgba(10,19,23,.1)}
+/* group preview bottom sheet */
+.pvsheet{padding:8px 0 0;max-height:78%;display:flex;flex-direction:column}
+.pvhead{display:flex;align-items:center;gap:12px;padding:6px 16px 10px;border-bottom:1px solid #DDE2E8}
+.gimg.lg2{width:56px;height:56px;border-radius:14px;margin:0;border:0}
+.pvt{flex:1;min-width:0}
+.pvt h5{font-size:18px;font-weight:700;color:#0A1317;line-height:1.2}
+.pvt small{color:#5D6C7B;font-size:13px}
+.pvbody{overflow:hidden;padding:12px 16px 4px;flex:1;min-height:0}
+.pvsec{margin-bottom:12px}
+.pvsec>b{display:block;font-size:14px;color:#0A1317;margin-bottom:4px}
+.pvsec p{font-size:14.5px;line-height:1.45;color:#0A1317}
+.pvsheet .rules{margin:0;padding-inline-start:20px;display:grid;gap:3px;font-size:14.5px;line-height:1.4}
+.pvsheet mark{background:transparent;color:inherit;transition:background .4s;border-radius:4px;padding:0 2px}
+.pvsheet mark.on{background:rgba(245,197,79,.7)}
+.pvbtn{padding:10px 16px 16px;border-top:1px solid #DDE2E8;background:#fff}
+.pvbtn span{text-align:center;font-weight:700}
+.pvbtn .jn{color:#fff;transition:all .2s}
+.pvbtn .jn.press{transform:scale(.97);box-shadow:0 0 0 4px rgba(0,100,224,.3)}
+/* hero kicker: brand pill, same font as the page */
+/* ===== blue system: blue = the company, trust and information. green = the action. yellow = emphasis ===== */
+.kicker{display:inline-block;font-weight:700;font-size:14px;margin-bottom:12px}
+/* navigation */
+.top .nav a.on{color:var(--blue-deep);background:var(--sky-soft)}
+.top .nav a:hover{background:var(--sky-soft);color:var(--blue-deep)}
+/* story */
+.chap-text .n{background:var(--blue-deep);color:#fff}
+/* numbers: all in blue, one rule colour */
+.n4c{border-top:3px solid var(--sky)}
+.n4c:nth-child(n) .big{color:var(--blue-deep)}
+.n4note{color:#4d6b82}
+/* comparison: Noam column is the brand */
+.compare{background:#fff}
+.cmp-head .us{border-radius:12px 12px 0 0;border-bottom:0}
+.cmp-row .us{font-weight:700}
+.cmp-row:last-child .us{border-radius:0 0 12px 12px}
+@media(max-width:799px){
+  .cmp-head .us{border-radius:8px}
+}
+/* pricing */
+.plan2.best{border:2px solid var(--sky) !important}
+.plan2 h3{color:var(--ink)}
+.plan2 .amount{color:var(--blue-deep)}
+.plan2 .amount small{color:var(--ink-3)}
+.plan2:not(.best){background:#fff}
+/* faq */
+.faq{background:#fff}
+details[open]{border-color:var(--sky)}
+summary:after{color:var(--blue-deep)}
+/* contact */
+/* footer: the brand's deep blue */
+/* smooth following inside the mockups */
+.waslide{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fbscroll{will-change:transform}
+/* no blue backgrounds: blue stays as text, lines and small accents only */
+.hero{background:var(--paper)}
+.story{background:var(--paper)}
+.nums2{background:#fff}
+#price{background:#fff}
+.final{background:var(--paper-2)}
+.faq, .compare{background:#fff}
+.kicker{background:none;padding:0;border-radius:0;color:var(--blue-deep)}
+.top .nav a.on, .top .nav a:hover{background:#ece6db;color:var(--blue-deep)}
+.top{border-bottom:1px solid var(--line)}
+.cmp-head .us{background:var(--yellow);color:var(--ink)}
+.cmp-row .us{background:rgba(245,197,79,.22);color:var(--ink)}
+@media(max-width:799px){
+  .cmp-tabs button.on{background:#fff;color:var(--ink)}
+  .cmp-head .us{background:var(--yellow);color:var(--ink)}
+  .cmp-row .us{background:rgba(245,197,79,.3);color:var(--ink)}
+}
+.plan2.best{box-shadow:0 22px 50px rgba(18,50,74,.14)}
+.chap-text .n{box-shadow:none}
+.site-foot{background:#efe9df;color:var(--ink-2);border-top:1px solid var(--line)}
+.site-foot .fcol b{color:var(--ink)}
+.site-foot .fcol a:not(.btn):not(.brand){color:var(--ink-2)}
+.site-foot .fcol a:not(.btn):not(.brand):hover{color:var(--green)}
+.site-foot .fcol p{color:var(--ink-2)}
+.site-foot .wa-link{color:var(--green) !important}
+.site-foot .foot-base{border-top-color:#ddd4c4;color:var(--ink-3)}
+details{background:var(--paper)}
+/* scrollable mockups */
+.walive{overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.22) transparent;overscroll-behavior:auto;display:block}
+.walive::-webkit-scrollbar{width:5px}
+.walive::-webkit-scrollbar-thumb{background:rgba(0,0,0,.22);border-radius:4px}
+.waslide{display:flex;flex-direction:column;gap:7px;padding-bottom:20px;will-change:transform}
+.chat{overflow-y:auto;scroll-behavior:smooth;scrollbar-width:thin}
+.fbarea{overflow-y:auto;scrollbar-width:none}
+.pvbody{overflow-y:auto;scroll-behavior:smooth;scrollbar-width:thin}
+.sbody{overflow-y:auto;max-height:340px;scrollbar-width:thin}
+.vbody{overflow-y:auto}
+.walive, .chat{scroll-behavior:auto;overflow-anchor:none}
+.waslide .msg, .chat .msg, .waslide .typing, .chat .typing{animation:none}
+/* logo: bigger, with a wordmark, plus a lockup above the hero headline */
+.brand-name{font-family:"Michroma","Heebo",system-ui,sans-serif;font-weight:400;line-height:1;color:var(--green-deep);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.hero-mark{align-items:center;gap:16px;order:0}
+.hero-mark img{width:96px;height:96px;flex:none}
+.hero-mark p{flex-direction:column;gap:4px;line-height:1.3}
+.hero-mark b{font-family:"Michroma","Heebo",system-ui,sans-serif;font-weight:400;font-size:25px;color:var(--green-deep);direction:ltr;text-align:right;unicode-bidi:isolate;white-space:nowrap}
+.hero-mark span{font-size:15px;color:var(--ink-2);max-width:340px}
+.site-foot .brand img{background:none;padding:0;border-radius:0}
+@media(max-width:600px){
+  .hero-mark img{width:80px;height:80px}
+}
+.brand-name em, .hero-mark b em{font-style:normal;font-family:inherit}
+/* lockup: English wordmark always reads left-to-right (logo, then name); the Hebrew page puts it on the right edge */
+.brand{direction:ltr}
+.top .brand{order:-1;margin-inline-start:0;gap:10px}
+.top .nav{margin-inline-start:24px;margin-inline-end:auto}
+.top .top-act{margin-inline-start:0}
+@media(max-width:1099px){
+  .top .nav{margin-inline-start:0}
+  .top .top-act{margin-inline-start:auto}
+}
+@media(max-width:600px){
+  .top .brand{gap:8px}
+}
+.hero-mark{display:block;margin-bottom:20px}
+.hero-mark .lockup{display:flex;align-items:center;direction:ltr;width:max-content}
+.hero-mark .lockup b{text-align:left}
+.hero-mark p{margin:12px 0 0;font-size:16px;color:var(--ink-2);display:block;max-width:none}
+@media(max-width:600px){
+  .hero-mark p{font-size:15px}
+}
+.fcol .brand{gap:12px}
+/* balance: AI chip smaller than the word, symbol ~2x the text size */
+.brand-name em, .hero-mark b em{margin-inline-start:.4em}
+.brand-name{font-size:20px}
+.hero-mark .lockup b{font-size:29px}
+.hero-mark .lockup{gap:12px}
+.site-foot .brand-name{font-size:23px}
+@media(max-width:600px){
+  .brand-name{font-size:17px}
+  .hero-mark .lockup b{font-size:23px}
+}
+/* equal spacing: symbol, word and AI chip all separated by the same gap (--g); symbol cropped tight so its own padding adds no space */
+.brand, .hero-mark .lockup{--g:10px;gap:var(--g)}
+.brand-name, .hero-mark .lockup b{display:inline-flex}
+.brand-name em, .hero-mark b em{margin:0;vertical-align:baseline}
+.top .brand img{height:38px;width:auto}
+.fcol .brand img{height:46px;width:auto}
+.hero-mark .lockup img{height:58px;width:auto}
+.hero-mark .lockup{--g:14px}
+.fcol .brand{--g:12px}
+@media(max-width:600px){
+  .top .brand img{height:32px;width:auto}
+  .hero-mark .lockup img{height:46px;width:auto}
+  .hero-mark .lockup{--g:10px}
+  .top .brand{--g:8px}
+}
+.brand-name, .hero-mark .lockup b{align-items:flex-end}
+.hero-mark .lockup b{line-height:1}
+.brand-name, .hero-mark .lockup b{gap:calc(var(--g)*.45)}
+.brand-name em, .hero-mark b em{place-items:center;text-indent:.04em}
+/* ---- mockups, same look as the ad videos: real photo, bubble tails, logo avatar, reactions row ---- */
+.wa-head .av, .mini-head i{background:#fff;overflow:hidden}
+.wa-head .av img, .mini-head i img{width:68%;height:auto;display:block}
+.msg.photo .ph{width:100%;max-width:230px;height:150px;border-radius:8px;background:#dfe3e8}
+.msg.photo .ph:after{display:none}
+.msg.photo .ph img, .pphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.msg{position:relative;border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.13);color:#111b21}
+.msg.agent{border-top-right-radius:3px}
+.msg.me{border-top-left-radius:3px}
+.msg.agent:before{content:"";position:absolute;top:0;right:-6px;border:6px solid transparent;border-top-color:#fff;border-left-color:#fff;border-right:0;border-bottom:0}
+.msg.me:before{content:"";position:absolute;top:0;left:-6px;border:6px solid transparent;border-top-color:var(--wa-bubble);border-right-color:var(--wa-bubble);border-left:0;border-bottom:0}
+.msg .t{color:#667781}
+.wa-foot{background:#f0f2f5;padding:7px 8px}
+.wa-foot span{border-radius:22px;padding:9px 14px;color:#8696a0}
+.wa-foot i{width:38px;height:38px;background:#00a884 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='3' width='6' height='12' rx='3' fill='%23fff'/%3E%3Cpath d='M5 12a7 7 0 0 0 14 0M12 19v3' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/20px no-repeat}
+.rxrow{display:flex;align-items:center;gap:6px;margin:0 0;padding:8px 0;color:#65676B;font-size:13px;border-bottom:1px solid #DDE2E8}
+.rxrow .cm{margin-inline-start:auto}
+.rxs{display:inline-flex}
+.rxs i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;margin-inline-start:-6px}
+.rxs .r1{background:#0866FF}
+.rxs .r1 svg{width:10px;height:10px;color:#fff}
+.rxs .r2{background:#F33E58}
+.rxs .r2 svg{width:10px;height:10px}
+.thumb .rxrow{font-size:9px;padding:4px 0;gap:4px}
+.thumb .rxs i{width:12px;height:12px;border-width:1px}
+.thumb .rxs svg{width:7px !important;height:7px !important}
+.fbpost .fbact{margin-top:0;border-top:0}
+/* ---- join flow styled like the real Facebook mobile app ---- */
+.pvbtn span{border-radius:8px;padding:11px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.pvbtn .jn{background:#0866FF}
+.pvbtn .jn svg{width:20px;height:20px}
+.fbsheet.page{top:0;border-radius:0;padding:0;display:flex;flex-direction:column;box-shadow:none;background:#fff}
+.fbsheet.page .shead{padding:34px 12px 10px;margin:0;border-bottom:1px solid #DDE2E8;background:#fff}
+.fbsheet.page .shead h5{font-size:17px;font-weight:700}
+.fbsheet.page .sx{background:#E4E6EB;width:36px;height:36px;font-size:24px}
+.fbsheet.page .sxs{width:36px}
+.fbsheet.page .sbody{flex:1;max-height:none;overflow-y:auto;scrollbar-width:none;min-height:0;padding:12px 14px;background:#fff}
+.sintro{font-size:14.5px;color:#65676B;line-height:1.4;margin:0 0 14px}
+.fbsheet.page .qq{margin-bottom:16px}
+.fbsheet.page .qq label{font-size:15px;font-weight:600;color:#050505;margin-bottom:8px}
+.fbsheet.page .qq .ta{min-height:44px;border:0;background:#F0F2F5;border-radius:8px;padding:11px 12px;font-size:15px;color:#050505}
+.fbsheet.page .qq .ta:empty:before{content:"כתיבת תשובה...";color:#65676B}
+.fbsheet.page .qq .ta.focus{box-shadow:inset 0 0 0 2px #0866FF;background:#fff}
+.fbsheet.page .opts{flex-direction:column;gap:0}
+.fbsheet.page .opt{border:0;border-radius:0;padding:11px 2px;font-size:15px;background:none;border-bottom:1px solid #E4E6EB;gap:12px}
+.fbsheet.page .opt:last-child{border-bottom:0}
+.fbsheet.page .rd{width:20px;height:20px;border:2px solid #65676B}
+.fbsheet.page .opt.on{background:none}
+.fbsheet.page .opt.on .rd{border-color:#0866FF}
+.fbsheet.page .opt.on .rd:after{background:#0866FF;inset:3px}
+.sfoot{padding:10px 14px 16px;border-top:1px solid #DDE2E8;background:#fff}
+.sfoot .ssend{display:block;text-align:center;background:#E4E6EB;color:#BCC0C4;border-radius:8px;padding:12px;font-size:15px;font-weight:700}
+.sfoot .ssend.ready{background:#0866FF;color:#fff}
+.sfoot .ssend.press{transform:scale(.98);box-shadow:0 0 0 4px rgba(8,102,255,.3)}
+/* group search sorted by fit: field + area only */
+.fbres-c{transition:opacity .4s,max-height .5s,margin .5s,padding .5s,transform .3s,box-shadow .3s;max-height:140px}
+.fbres-c small{display:block}
+/* search v2: icon marks, no counters, no hiding */
+.fbres-c .mk{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;animation:scrin .35s ease-out}
+.fbres-c .mk svg{width:18px;height:18px}
+.fbres-c .mk.yes{background:#1f9d55}
+.fbres-c .mk.no{background:#d64545}
+.fbres-c .sent{display:block;font-size:12.5px;font-weight:600;color:#65676B;margin-top:3px}
+/* the questions form pops up over the group page, as in the Facebook app */
+.fbsheet.page.popup{top:16%;border-radius:18px 18px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.28);z-index:8}
+.fbsheet.page.popup .grab{margin:8px auto 0}
+.fbsheet.page.popup .shead{padding:8px 12px 10px}
+/* AI in the logo: plain black text, no box */
+.brand-name em, .hero-mark b em{display:block;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;padding:0;color:#0a0a0a;font-size:.5em;margin-bottom:.2em;letter-spacing:.04em;line-height:1}
+@media(max-width:600px){
+  .brand-name em, .hero-mark b em{font-size:.52em;margin-bottom:.2em;box-shadow:none;background:none}
+}
+/* stage 4: yellow marks inside the report, in step with the list (same as stage 3) */
+.msg mark{background:transparent;color:inherit;border-radius:4px;padding:0 2px;position:relative;transition:background .4s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.msg mark.on{background:rgba(245,197,79,.75);color:#0A1317}
+.msg mark.on:after{content:attr(data-n);position:absolute;top:-9px;inset-inline-start:-6px;width:16px;height:16px;border-radius:50%;background:#0A1317;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;line-height:1}
+/* daily report card: opened in the viewer, same as the post in stage 3 */
+.rpt{background:#fff;border-radius:16px;padding:1em;font-family:"Segoe UI Historic","Segoe UI",Heebo,sans-serif;color:#0A1317;box-shadow:0 0 0 1px rgba(10,19,23,.1)}
+.rpt .rh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6em}
+.rpt .rh b{font-size:1.15em}
+.rpt .rh small{color:#65676B;font-size:.85em}
+.rpt mark{display:block;border-radius:12px;padding:.35em;margin:.25em 0;position:relative}
+.rpt .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em}
+.rpt .tiles.two{grid-template-columns:repeat(2,1fr)}
+.rpt .tiles div{background:#F0F2F5;border-radius:10px;padding:.6em .4em;text-align:center}
+.rpt .tiles b{display:block;font-size:1.7em;line-height:1.1}
+.rpt .tiles span{display:block;font-size:.8em;color:#65676B;margin-top:.15em}
+.rpt .learn{background:#F0F2F5;border-radius:10px;padding:.7em .8em}
+.rpt .learn b{display:block;margin-bottom:.25em}
+.rpt .learn p{margin:0;font-size:.92em;line-height:1.4}
+.vbody .rpt{width:100%;max-width:330px;font-size:15px}
+.thumb .rpt{font-size:11px;border-radius:10px;padding:.8em}
+.thumb .rpt mark{padding:.25em;margin:.15em 0}
+#wacont,#wanext{position:relative}
+/* stages 1 and 2: same viewer + yellow marks + list as stages 3 and 4 */
+#wamov,#wafb{position:relative}
+.fbmov mark{border-radius:4px;padding:0 2px;position:relative}
+.fbmov mark.on{background:rgba(245,197,79,.75)}
+.fbmov mark.on:after{content:attr(data-n);position:absolute;top:-9px;inset-inline-start:-6px;width:16px;height:16px;border-radius:50%;background:#0A1317;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;line-height:1}
+/* mobile: the list sits far above the phone, so only the active point is shown, pinned above the mockup */
+.live-note{display:none}
+@media(max-width:899px){
+  .chap-text .anno-list{display:none}
+  .live-note{display:block;position:sticky;top:72px;z-index:30;width:100%;max-width:430px;margin:0 auto 12px;background:rgba(255,255,255,.96);border:1px solid #e3ddd2;border-radius:14px;padding:10px 14px;box-shadow:0 8px 22px rgba(18,50,74,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);min-height:58px;transition:background .3s}
+  .live-note.on{background:rgba(251,233,170,.97);border-color:#f0d27a}
+  .live-note .ln-act{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:var(--ink-2)}
+  .live-note .ln-act i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px}
+  .live-note .ln-act b{color:var(--ink)}
+  .live-note .ln-idle{flex-wrap:wrap;color:var(--ink-2)}
+  .live-note .ln-idle span{display:inline-flex;align-items:center}
+  .live-note .ln-idle i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-weight:700;font-size:11px;display:grid;place-items:center}
+}
+@media(max-width:899px){
+  .live-note .ln-idle{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12.5px;line-height:1.3;text-align:center}
+  .live-note .ln-idle span{flex-direction:column;justify-content:flex-start;gap:5px}
+}
+.demo-note{font-size:14px;color:var(--ink-3);margin:0 0 -30px;max-width:620px}
+@media(min-width:900px){
+  .demo-note{margin-bottom:-60px}
+}
+/* stage 3: group tabs over the enlarged post */
+.gtabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 10px}
+.gtabs span{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;transition:background .3s,color .3s}
+.gtabs span.on{background:#fff;color:#0A1317}
+.vbody .pw{animation:scrin .35s ease-out}
+/* stage 1: the owner's voice message */
+.msg.voice{display:flex;align-items:center;gap:9px;min-width:210px;padding:8px 10px 6px}
+.msg.voice .pl{flex:none;width:30px;height:30px;border-radius:50%;background:#00a884;color:#fff;display:grid;place-items:center}
+.msg.voice .pl svg{width:16px;height:16px;margin-inline-start:2px}
+.msg.voice .wv{flex:1;height:22px;min-width:80px}
+.msg.voice .wv rect{fill:#6b8f7a}
+.msg.voice .dur{font-size:12px;color:#667781}
+.msg.voice .t{position:absolute;bottom:3px;inset-inline-start:10px}
+/* stage 2: counter + WhatsApp banner */
+.fbmov .chk{padding:8px 12px 0;font-size:13px;color:#65676B}
+.fbmov .chk span{display:inline-block;background:#fff;border-radius:999px;padding:5px 12px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.fbmov .chk b{color:#0A1317;margin-inline:2px}
+.fbmov .fbsrch b{margin-inline-start:4px}
+/* stage 4: customer reply inside the report */
+.rpt .reply{display:flex;gap:.6em;align-items:flex-start;background:#F0F2F5;border-radius:10px;padding:.6em .7em;margin-top:.5em}
+.rpt .reply i{flex:none;width:2em;height:2em;border-radius:50%;background:#0866FF;color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;font-size:.9em}
+.rpt .reply b{display:block;font-size:.9em}
+.rpt .reply span{display:block;font-size:.88em;color:#3b4a54;line-height:1.35}
+/* business card: black and white, editorial */
+.rpt .tiles.one{grid-template-columns:1fr}
+
+/* ===== MOBILE: short, one idea per screen, mockups first ===== */
+.lead-m{display:none}
+@media(max-width:600px){
+  :root{--mock-h:470px}
+  section{padding:34px 0}
+  .wrap{padding:0 16px}
+  h2{font-size:25px;line-height:1.2;margin-bottom:8px}
+  .hero{padding:30px 0 18px}
+  .hero .wrap{gap:14px}
+  .hero-mark{display:block;margin-bottom:2px}
+  .hero-mark p{margin:8px 0 0;font-size:15px;line-height:1.35}
+  .hero h1{font-size:29px;line-height:1.15;margin-bottom:10px}
+  .hero .lead{display:none}
+  .hero .lead-m{display:none}
+  .hero .cta-row{display:none}
+  .hero .phone-wrap{order:4;margin:16px 0 0}
+  .hero .trust{order:5;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .cta-row{max-width:none}
+  .cta-row .btn{width:100%;justify-content:center}
+  .trust{grid-template-columns:1fr;gap:6px;margin-top:12px;font-size:13.5px}
+  .trust li:nth-child(4){display:none}
+  .trust li{padding:7px 14px 7px 14px;padding-inline-start:36px;background:#fff;border:1px solid #e6e0d3;border-radius:999px;font-size:13px;line-height:1.3}
+  .trust li:before{inset-inline-start:13px;top:50%;margin-top:-6px;width:11px;height:6px;border-inline-start-width:2px;border-bottom-width:2px}
+  .demo-tag{font-size:12px;margin-top:8px}
+  /* the four stages: heading + mockup only, no highlight layer */
+  .demo-note{display:none}
+  .chap{margin-top:76px;gap:16px}
+  .chap:first-of-type,.story .lead+.chap{margin-top:40px}
+  .chap-text p,.chap-text .anno-list,.live-note{display:none !important}
+  .chap-text p.cm{display:block !important;font-size:15.5px;line-height:1.45;color:var(--ink-2);margin:6px 0 0}
+  .chap-text h3{font-size:21px;line-height:1.25;margin-bottom:0}
+  .chap-text .n{width:34px;height:34px;font-size:16px;margin-bottom:8px}
+  .viewer mark.on,.fbmov mark.on,.msg mark.on,.pvsheet mark.on{background:transparent !important}
+  .viewer mark.on:after,.fbmov mark.on:after,.msg mark.on:after,.pvsheet mark.on:after{display:none !important}
+  /* numbers */
+  .nums2 .lead{display:none}
+  .n4{grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .n4c{padding:12px 10px}
+  .n4c .big{font-size:27px}
+  .n4c strong{font-size:13px;margin-top:6px}
+  .n4c small{display:none}
+  .n4note{font-size:12px;margin-top:14px}
+  /* comparison */
+  .compare .lead,.cmp-note{display:none}
+  .cmp-tabs{margin-top:14px}
+  /* plans */
+  #price .lead{display:none}
+  .plan2{padding:18px 16px}
+  .plan2 .amount{font-size:36px}
+  .plan2 .for{display:none}
+  .plan2:last-child .for{display:block;min-height:0}
+  .plan2 ul{margin:12px 0 16px;gap:8px}
+  .plan2 li{font-size:15px}
+  .plan2 li:nth-child(n+4){display:none}
+  .plan2:last-child ul{display:none}
+  /* form */
+  .final .lead:not(.lead-m){display:none}
+  .final .lead-m{display:block;font-size:16px;line-height:1.45;margin:0 0 4px}
+  .final-grid{gap:16px}
+  .form h3{display:none}
+  /* footer */
+  .fcol:nth-child(2){display:none}
+  .brandcol p{font-size:14.5px;line-height:1.5}
+  .foot-base{flex-direction:column;gap:8px;font-size:12px;line-height:1.5;color:var(--ink-3)}
+}
+.faq-more{display:none}
+@media(max-width:600px){
+  .faq-list.short details:nth-of-type(n+6){display:none}
+  .faq-more{display:block;width:100%;margin-top:14px;min-height:50px;border:2px solid var(--green);border-radius:999px;background:#fff;color:var(--green);font:inherit;font-weight:700;font-size:16px}
+  .faq-list:not(.short)+.faq-more{display:none}
+}
+/* FAQ: each question is its own card, with room between the text and the edges */
+.faq-list{gap:10px}
+.faq details{background:var(--paper);border:1px solid #e6e0d3 !important;border-radius:16px;padding:0 22px;transition:background .2s,border-color .2s,box-shadow .2s}
+.faq details[open]{background:#fff;border-color:var(--sky) !important;box-shadow:0 6px 20px rgba(18,50,74,.08)}
+.faq summary{min-height:62px;padding:16px 0;gap:18px;font-size:17px;line-height:1.35}
+.faq summary:after{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--blue-deep);box-shadow:0 0 0 1px #e6e0d3}
+.faq details[open] summary:after{background:var(--blue-deep);color:#fff;box-shadow:none}
+.faq details[open] summary{padding-bottom:8px}
+.faq details p{padding:0 0 20px;line-height:1.65;max-width:64ch}
+@media(max-width:600px){
+  .faq-list{gap:8px}
+  .faq details{padding:0 16px;border-radius:14px}
+  .faq summary{min-height:58px;padding:14px 0;gap:12px;font-size:16px}
+  .faq details p{font-size:15.5px;padding-bottom:16px}
+}
+.cm{display:none}
+@media(max-width:600px){
+  :root{--mock-h:clamp(500px,74svh,640px)}
+  /* plans: the recommended one first, quieter business card */
+  .plan2.best{order:-1}
+  .plan2 .amount-text{font-size:22px;padding:4px 0}
+  /* comparison: each row is a small card, the two options side by side with their names */
+  .cmp-head{display:none !important}
+  .cmp .cmp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-bottom:1px solid #e3e6ea}
+  .cmp .cmp-row .lab{grid-column:1/-1;font-weight:800;font-size:15px;margin-bottom:2px}
+  .cmp .cmp-row>div[data-l]{font-size:14px;line-height:1.4;padding:10px 12px;border-radius:12px;background:#f4f1ea}
+  .cmp .cmp-row>div[data-l]:before{content:attr(data-l);display:block;font-size:11.5px;font-weight:700;color:var(--ink-3);margin-bottom:3px}
+  .cmp .cmp-row .lab{order:-2}
+  .cmp .cmp-row>.us{order:-1;background:#e6f4ea !important;color:#0b3d2e;font-weight:700}
+  .cmp .cmp-row>.us:before{color:#147b29}
+  .cmp-note{display:block !important;font-size:13.5px;margin-top:12px}
+}
+.plan-dots{display:none}
+@media(max-width:600px){
+  .plans{display:flex;flex-direction:row;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -16px 0;padding:10px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .plans::-webkit-scrollbar{display:none}
+  .plans .plan2{flex:0 0 84%;scroll-snap-align:center}
+  .plan-dots{display:flex;justify-content:center;gap:8px;margin:8px 0 14px}
+  .plan-dots i{width:8px;height:8px;border-radius:50%;background:#d6d0c2;transition:background .2s,width .2s}
+  .plan-dots i.on{background:var(--green);width:22px;border-radius:99px}
+}
+@media(max-width:600px){
+  /* enlarged items inside the phone mockups: fit the whole item on a small screen */
+  .vbody{padding:0 12px 12px}
+  .vbody .rpt{font-size:15px}
+  .vbody .fbpost,.vbody .fbpost .body{font-size:15px}
+  .vbody .pphoto{height:130px}
+  /* the post already shows its group name: no extra tabs over it */
+  .gtabs{display:none}
+}
+/* mobile header: brand on the right, call button + menu on the left, dimmed page behind the open menu */
+@media(max-width:799px){
+  .top .wrap{gap:10px}
+  .top .brand{order:0;margin:0 0 0 auto}
+  .top .nav{margin:0}
+  .top .top-act{order:1;margin:0}
+  .top .top-act .btn-sm{display:inline-flex;min-height:40px;padding:6px 16px;font-size:14.5px;white-space:nowrap}
+  .top .menu-btn{order:2}
+  .top.open:before{content:"";position:absolute;inset-inline:0;top:100%;height:100vh;background:rgba(10,19,23,.4);z-index:-1}
+  .top.open .nav{padding:6px 20px 14px;border-radius:0 0 22px 22px}
+  .top.open .nav a{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 4px;font-size:18px}
+  .top.open .nav a:after{content:"";width:9px;height:9px;border-left:2px solid #a9a395;border-bottom:2px solid #a9a395;transform:rotate(45deg);margin-inline-end:6px}
+  .top.open .nav a:last-child{border-bottom:0}
+  .top.open .nav a.on{color:var(--green)}
+}
+@media(max-width:360px){
+  .top .brand-name{display:none}
+}
+@media(max-width:600px){
+  /* small previews inside the chats: headline and picture only, the full item opens on tap */
+  .thumb .rpt .learn p{display:none}
+  /* search mockup: no counters or status chips of ours */
+  .fbsrch .cnt,.fbres-c .st{display:none}
+}
+@media(max-width:600px){
+  /* no blue captions over the sections; the disclaimer under the numbers stays, in neutral grey */
+  .kicker{display:none}
+  .n4note{color:var(--ink-3)}
+}
+@media(max-width:600px){
+  /* very narrow phones: a stage never forces the page wider than the screen */
+  .chap{grid-template-columns:minmax(0,1fr)}
+  .chap>*{min-width:0}
+  .chap-visual{width:100%;min-width:0}
+  .chap .mini.big,.wa-live,.fbmov{max-width:100%}
+}
+/* ===== one spacing scale for the whole page ===== */
+:root{--sp-section:84px;--sp-head:12px;--sp-content:32px;--sp-stage:96px;--sp-note:20px}
+@media(max-width:799px){:root{--sp-section:56px;--sp-head:10px;--sp-content:28px;--sp-stage:72px}}
+section{padding:var(--sp-section) 0}
+.hero{padding-bottom:var(--sp-section)}
+h2{margin-bottom:var(--sp-head)}
+h2+.lead,.lead{margin-top:0;margin-bottom:0}
+.n4,.cmp,.plans,.faq-list{margin-top:var(--sp-content)}
+.cmp-tabs{margin-top:var(--sp-content)}
+@media(max-width:799px){.cmp-tabs+.cmp{margin-top:16px}}
+.n4note,.cmp-note,.plan-note,.plans~p{margin-top:var(--sp-note)}
+.story .lead+.chap{margin-top:var(--sp-content)}
+.chap{margin-top:var(--sp-stage)}
+.chap-text .n{margin-bottom:var(--sp-head)}
+.chap-text h3{margin-bottom:var(--sp-head)}
+.chap-text p{margin-top:0;margin-bottom:0}
+.final .lead{margin-bottom:0}
+.final-grid{gap:var(--sp-content)}
+@media(min-width:900px){.final-grid{gap:56px}}
+@media(max-width:600px){
+  .chap{gap:20px}
+  .chap-text p.cm{margin:0 !important}
+  .chap-text h3{margin-bottom:var(--sp-head)}
+  .hero{padding-top:30px}
+  .final .lead:not(.lead-m){margin:0}
+  .final .lead-m{margin:0}
+}
+/* enlarged items in the WhatsApp mockups: a soft grey veil and a white top bar */
+.viewer{background:rgba(84,101,111,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.vbar{background:#fff;color:#0A1317;font-weight:700;border-bottom:1px solid #e3e7ea;box-shadow:0 1px 6px rgba(10,19,23,.06)}
+.vx{color:#54656f}
+.vbody .fbpost,.vbody .rpt{box-shadow:0 10px 30px rgba(10,19,23,.2)}
+/* sections alternate cream / white so every gap reads as one equal step */
+.story{background:#fff}
+.nums2{background:var(--paper)}
+.compare{background:#fff}
+#price{background:var(--paper)}
+.faq{background:#fff;border-top:0}
+/* comparison on phones: the row title, then Noam's answer first and large, then the other option */
+@media(max-width:799px){
+  .cmp .cmp-row{display:flex;flex-direction:column;gap:8px;padding:var(--sp-in,12px) 0 18px;border-bottom:1px solid #e3e6ea}
+  .cmp .cmp-row .lab{order:-3;font-size:16px;margin:0}
+  .cmp .cmp-row>.us{order:-2;font-size:16px;line-height:1.4;padding:12px 14px;border-radius:14px}
+  .cmp .cmp-row>div[data-l]:not(.us){order:-1;font-size:14px;line-height:1.4;padding:10px 14px;border-radius:14px;background:#f4f1ea;color:var(--ink-2)}
+  .cmp .cmp-row>div[data-l]:before{display:inline;margin:0 0 0 8px;font-size:12px}
+}
+/* plan cards: roomier, every point with its own detail line */
+.plan2{padding:30px 26px}
+.plan2 .for{min-height:0;margin:0}
+.plan2 ul{gap:16px;margin:20px 0}
+.plan2 li{padding-inline-start:36px;color:var(--ink);line-height:1.35}
+.plan2 li b{display:block;font-weight:700;font-size:16px;color:var(--ink)}
+.plan2 li small{display:block;margin-top:3px;font-size:14px;line-height:1.4;color:var(--ink-3);font-weight:400}
+.plan2 li:before{content:"";inset-inline-start:0;top:1px;width:24px;height:24px;border-radius:50%;background:#e6f4ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5 10.5 17 18 8' fill='none' stroke='%231f9d55' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan2 .trial{margin:0 0 12px;text-align:center;font-size:14px;font-weight:700;color:#147b29;background:#e6f4ea;border-radius:999px;padding:8px 12px}
+.plan2 .amount{margin:14px 0 6px}
+@media(max-width:600px){
+  .plan2{padding:26px 22px}
+  .plan2 .for{display:block}
+  .plan2 li:nth-child(n+4){display:block}
+  .plan2:last-child ul{display:grid}
+  .plans .plan2{flex:0 0 86%}
+}
+#how{background:#fff}
+/* comparison on phones: no filled boxes. Underlined tabs, and each row is a title with Noam's answer (check) above the other option (dash) */
+@media(max-width:799px){
+  .cmp-tabs{background:none !important;border-bottom:1px solid #e3e6ea;border-radius:0;padding:0;gap:0}
+  .cmp-tabs button{border-radius:0;background:none !important;box-shadow:none !important;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:16px;padding:12px 4px;color:var(--ink-3)}
+  .cmp-tabs button.on{color:var(--ink);border-bottom-color:var(--yellow)}
+  .cmp .cmp-row{display:flex;flex-direction:column;gap:12px;padding:20px 0;border-bottom:1px solid #e3e6ea}
+  .cmp .cmp-row .lab{order:-3;font-size:17px;font-weight:800;margin:0;padding:0}
+  .cmp .cmp-row>div[data-l]{position:relative;background:none !important;border-radius:0;padding:0;padding-inline-start:32px;font-size:15px;line-height:1.45}
+  .cmp .cmp-row>div[data-l]:before{content:attr(data-l);display:block;margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.02em}
+  .cmp .cmp-row>div[data-l]:after{content:"";position:absolute;inset-inline-start:0;top:16px;width:22px;height:22px;background-repeat:no-repeat;background-position:center;background-size:22px}
+  .cmp .cmp-row>.us{order:-2;font-size:16px;font-weight:700;color:var(--ink)}
+  .cmp .cmp-row>.us:before{color:#147b29}
+  .cmp .cmp-row>.us:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5 10 17.5 19 7' fill='none' stroke='%231f9d55' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .cmp .cmp-row>div[data-l]:not(.us){order:-1;font-weight:400;color:var(--ink-3)}
+  .cmp .cmp-row>div[data-l]:not(.us):before{color:var(--ink-3)}
+  .cmp .cmp-row>div[data-l]:not(.us):after{top:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12h10' fill='none' stroke='%23a2a8ad' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+}
+/* phones: no comparison section (and no menu link to it); backgrounds keep alternating without it */
+@media(max-width:799px){
+  #compare,#nav a[href="#compare"]{display:none !important}
+  #price{background:#fff}
+  .faq{background:var(--paper)}
+  .faq details{background:#fff}
+}
+/* main headline font */
+.hero h1{font-family:'Secular One','Heebo',system-ui,sans-serif;font-weight:400;letter-spacing:0;line-height:1.2}
+.hero h1 em{font-weight:400}
+@media(max-width:600px){
+  /* the post inside the chat bubble: shown whole, at a readable size, as wide as the bubble */
+  .msg.imgb .thumb{width:100%}
+  .thumb .fbpost{font-size:13px;padding:10px 12px 0}
+  .thumb .fbpost .h b{font-size:13.5px}
+  .thumb .fbpost .h small{font-size:11px}
+  .thumb .fbpost .body{display:block;font-size:13px;line-height:1.45}
+  .thumb .pphoto{height:110px;margin:8px -12px 0}
+  .thumb .fbact{margin:6px -12px 0}
+  .thumb .fbact span{font-size:12px}
+}
+/* Facebook group search: plain rows like the real app, no cards, no badges of ours */
+.fbfilters{overflow:hidden;white-space:nowrap;gap:6px;padding:10px 14px 4px}
+.fbfilters span{background:#E4E6EB;color:#050505;border-radius:18px;padding:7px 11px;font-size:13.5px;font-weight:600}
+.fbfilters .on{background:#E7F3FF;color:#1877F2}
+.fbres{gap:0;padding:6px 0}
+.fbres-c{background:none;border-radius:0;box-shadow:none;padding:10px 14px;gap:12px}
+.fbres-c.cur{box-shadow:none;transform:none;background:#F0F2F5}
+.fbres-c.dim{opacity:.4}
+.fbres-c .gimg{width:56px;height:56px;border-radius:10px}
+.fbres-c b{font-size:16px;font-weight:600;color:#050505}
+.fbres-c small{font-size:13px;color:#65676B}
+.jbtn{flex:none;white-space:nowrap;background:#0866FF;color:#fff;font-weight:600;font-size:13.5px;border-radius:8px;padding:8px 12px;transition:transform .15s,box-shadow .15s,background .25s,color .25s}
+.jbtn.press{transform:scale(.93);box-shadow:0 0 0 4px rgba(8,102,255,.28)}
+.jbtn.sentb{background:#E7F3FF;color:#0866FF}
+.jbtn.sentb:before{content:"\2713";margin-inline-end:5px;font-weight:700}
+.sk{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.sk i{flex:none;width:56px;height:56px;border-radius:10px;background:#E4E6EB;animation:skl 1.2s ease-in-out infinite}
+.sk div{flex:1}
+.sk b,.sk small{display:block;border-radius:6px;background:#E4E6EB;animation:skl 1.2s ease-in-out infinite}
+.sk b{height:14px;width:55%}
+.sk small{height:11px;width:36%;margin-top:9px}
+@keyframes skl{0%,100%{opacity:1}50%{opacity:.5}}
+/* minimal frame: every designed block reads as its own object, not part of one canvas */
+:root{--frame:#cfc9bc}
+.mini,.mini.big,.phone{box-shadow:0 18px 40px rgba(18,50,74,.12),0 0 0 1px var(--frame)}
+.fbapp{box-shadow:0 18px 40px rgba(18,50,74,.12),0 0 0 1px var(--frame)}
+.cmp{border:1px solid var(--frame);border-radius:16px;overflow:hidden;background:#fff}
+.plan2,.plan2.best{border:1px solid var(--frame) !important}
+/* plans: more air above, clearer rhythm, short bullets with one line of detail */
+#price{padding-top:104px}
+#price .lead{max-width:560px}
+.plans{margin-top:40px;gap:24px}
+.plan2{padding:34px 26px 26px;border-radius:24px;transition:transform .2s}
+.plan2 h3{font-size:24px}
+.plan2 .for{display:block;min-height:0;margin:4px 0 0;font-size:15px}
+.plan2 .amount{font-size:52px;margin:18px 0 20px;padding-bottom:20px;border-bottom:1px solid var(--frame)}
+.plan2 .amount small{display:block;margin-top:6px;font-size:14px;color:var(--ink-3)}
+.plan2 .amount-text{font-size:26px;padding:12px 0 20px}
+.plan2 ul{gap:16px;margin:0 0 24px}
+.plan2 li{padding-inline-start:34px;font-size:16.5px}
+.plan2 li:before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:12px;top:1px}
+.plan2 li b{font-weight:800;color:var(--ink)}
+.plan2 li small{margin-top:2px;font-size:14px}
+.plan2.best{border-color:var(--green) !important;box-shadow:0 20px 44px rgba(15,122,77,.16),0 0 0 1px var(--green)}
+@media(min-width:800px){.plan2.best{transform:translateY(-8px)}}
+.plan2 .amount,.plan2 .amount-text{color:var(--ink)}
+.plan2 ul{flex:0 0 auto}
+.plan2 ul+.trial,.plan2 ul+.btn{margin-top:auto}
+.rpt .learn .tiles{margin-top:.5em}
+.rpt .learn .tiles div{background:#fff}
+/* live chat: typing in the input box, mic held while recording */
+@keyframes wablink{50%{opacity:0}}
+.wa-foot span.typed{color:#111}
+.wa-foot span.typed:after{content:"";display:inline-block;width:1px;height:1em;background:#111;margin-inline-start:2px;vertical-align:-2px;animation:wablink 1s steps(1) infinite}
+.wa-foot span.rec{color:#54656f}
+.wa-foot span.rec:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#d9534f;margin-inline-end:6px;animation:wablink .8s steps(1) infinite}
+.wa-foot i{transition:transform .15s,box-shadow .2s}
+.wa-foot i.send{transform:scale(.86);background-color:#008f6f}
+.wa-foot i.rec{transform:scale(1.1);box-shadow:0 0 0 6px rgba(0,168,132,.18)}
+
+
+/* headings: semi-bold instead of black */
+h1,h2,h3,h4{font-weight:700}
+.plan2 .amount,.n4c .big,.num b{font-weight:700}
+.cmp-head>div,.cmp-row .lab{font-weight:700}
+@media(min-width:800px){
+  .n4c .big{font-size:42px;white-space:nowrap}
+  .cmp-head .us{border-radius:0;border-bottom:2px solid var(--ink)}
+}
+
+/* headings: Varela Round, regular */
+h1,h2,h3,h4{font-family:'Varela Round','Heebo',system-ui,sans-serif;font-weight:400;letter-spacing:0}
+.hero h1{font-family:'Varela Round','Heebo',system-ui,sans-serif;font-weight:400}
+body,button,input,textarea,select,summary{font-family:'Varela Round','Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+
+/* ===== v3: editorial restraint =====
+   one serif for headings, one sans for text, ink + paper + one green.
+   structure comes from space and hairlines, not boxes and ornaments. */
+:root{--paper:#faf8f3;--paper-2:#f2eee4;--ink:#17201b;--ink-2:#3d4a43;--ink-3:#6b766f;--line:#e2ddd0;--frame:#d6d0c1;--blue-deep:#17201b;--serif:'Frank Ruhl Libre','David Libre','Times New Roman',serif;--r:12px}
+body{font-family:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--paper);line-height:1.7}
+body,button,input,textarea,select,summary{font-family:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+h1,h2,h3,h4,.hero h1{font-family:var(--serif);font-weight:500;letter-spacing:-.005em;line-height:1.14}
+.hero h1{font-size:clamp(38px,5.6vw,62px)}
+h2{font-size:clamp(30px,4.2vw,44px);margin-bottom:14px}
+.chap-text h3{font-size:clamp(26px,3vw,34px);font-weight:500}
+.hero h1 em,h2 em{background:none;font-style:normal}
+.lead,.chap-text p{color:var(--ink-2);font-weight:400}
+/* label above sections */
+.kicker{color:var(--ink-3);font-weight:500;font-size:13px;letter-spacing:.12em}
+/* sections: one background, separated by a hairline */
+section:not(.hero){background:none !important;border-top:1px solid var(--line) !important}
+/* buttons */
+.btn{border-radius:var(--r);font-weight:500;font-size:17px;min-height:52px;box-shadow:none}
+.btn:hover{transform:none;box-shadow:none}
+.btn-primary{background:var(--green-deep)}
+.btn-primary:hover{background:#08301f}
+/* quiet check line under the hero button */
+.trust{gap:4px 22px;color:var(--ink-3);font-size:14.5px}
+.trust li{padding-inline-start:0}
+.trust li:before{display:none}
+.trust li+li:before{display:inline-block;content:"";position:static;width:3px;height:3px;border:0;transform:none;border-radius:50%;background:var(--ink-3);margin-inline-end:22px;vertical-align:middle}
+/* nav */
+.top{background:rgba(250,248,243,.92)}
+.top .nav a.on,.top .nav a:hover{background:none !important;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:9px}
+/* stage numbers: a small "01", no circle */
+.chap-text .n{width:auto;height:auto;border-radius:0;background:none !important;color:var(--ink-3) !important;font-weight:500;font-size:14px;letter-spacing:.12em;display:flex;align-items:center;gap:12px}
+.chap-text .n:before{content:"0"}
+.chap-text .n:after{content:"";width:36px;height:1px;background:var(--frame)}
+/* the three numbered points: hairline rows */
+.anno-list{gap:0}
+.anno-list li{border-radius:0;border-top:1px solid var(--line);padding:14px 0;padding-inline-start:34px}
+.anno-list li:last-child{border-bottom:1px solid var(--line)}
+.anno-list li:before{top:15px;width:auto;height:auto;border-radius:0;background:none;color:var(--ink-3);font-weight:500;font-size:14px;display:block}
+/* mockups: hairline frame, one soft shadow */
+.mini,.mini.big,.phone,.fbapp{box-shadow:0 0 0 1px var(--frame),0 28px 50px -30px rgba(23,32,27,.28)}
+/* comparison: tinted column instead of yellow */
+.cmp{border-radius:var(--r)}
+.cmp-head .us{background:var(--paper-2) !important}
+.cmp-row .us{background:var(--paper-2) !important}
+/* numbers */
+.n4c{border-top:1px solid var(--ink)}
+.n4c .big,.n4c:nth-child(n) .big{font-family:var(--serif);font-weight:500;color:var(--ink) !important;letter-spacing:0}
+@media(min-width:800px){.n4c .big{font-size:48px}}
+/* plans: one quiet mark for the recommended one */
+.plan2,.plan2.best{border-radius:var(--r);box-shadow:none !important;transform:none !important}
+.plan2.best{border:1px solid var(--ink) !important}
+.plan2 .amount,.plan2 .amount-text,.plan2 h3{font-family:var(--serif);font-weight:500;color:var(--ink)}
+.plan2 .amount{font-size:44px}
+.badge{background:var(--ink) !important;color:#fff !important;font-weight:500;border-radius:6px;font-size:12px;padding:3px 10px;letter-spacing:.04em}
+.plan2 li:before{background:none !important;width:auto;height:auto;border-radius:0;content:"✓";color:var(--green) !important;font-weight:500}
+.plan2.best .btn-primary,.plan2 .btn-primary{background:var(--green-deep) !important;color:#fff !important}
+.plan2 .btn-ghost{border-radius:var(--r);border-color:var(--ink);color:var(--ink)}
+.plan2 .trial{background:none !important;color:var(--ink-3) !important;padding:0;text-align:start;font-size:14px}
+
+/* v3 fixes */
+.hero h1{font-size:clamp(34px,4.5vw,52px);line-height:1.16}
+.trust li+li:before{display:none}
+.trust{gap:6px 26px}
+.chap-text .n{direction:ltr;width:max-content;margin-left:auto;letter-spacing:.1em}
+.chap-text .n:after{order:-1}
+.anno-list{margin-top:26px}
+.chap-text .n{gap:0}
+.chap-text .n:after{margin-right:14px}
+
+/* v3: Varela Round everywhere, regular weight */
+:root{--serif:'Varela Round','Heebo',system-ui,sans-serif}
+body,button,input,textarea,select,summary{font-family:'Varela Round','Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+h1,h2,h3,h4,.hero h1,.plan2 h3,.plan2 .amount,.plan2 .amount-text,.n4c .big{font-family:'Varela Round','Heebo',system-ui,sans-serif;font-weight:400;letter-spacing:0}
+.hero h1{font-size:clamp(34px,4.4vw,50px);line-height:1.2}
+.plan2 .amount-text{font-size:24px;line-height:1.2;padding:12px 0}
+
+/* v3 polish: questions as hairline rows, quiet form, quiet footer */
+.faq details,.faq details[open]{background:none !important;border:0 !important;border-bottom:1px solid var(--line) !important;border-radius:0 !important;box-shadow:none !important;padding:0 !important}
+.faq details:first-child{border-top:1px solid var(--line) !important}
+.faq summary{min-height:68px;font-size:18px}
+.faq summary:after,.faq details[open] summary:after{width:auto;height:auto;background:none !important;box-shadow:none !important;border-radius:0;color:var(--ink-3) !important;font-size:26px;font-weight:300}
+.faq details[open] summary:after{color:var(--ink) !important}
+.faq-more{border-radius:var(--r);border:1px solid var(--ink);color:var(--ink)}
+.form{background:#fff;border:1px solid var(--frame);border-radius:var(--r) !important;box-shadow:none !important}
+.field label{font-weight:400;color:var(--ink-2)}
+.field input{border:1px solid var(--frame);border-radius:10px;min-height:52px;font-size:17px}
+.field input:focus{border-color:var(--ink);box-shadow:none}
+.final .btn-primary{background:var(--green-deep)}
+.final .btn-primary:hover{background:#08301f}
+.site-foot{background:none !important;border-top:1px solid var(--line)}
+.site-foot .foot-base{border-top-color:var(--line)}
+.anno-list li.lit{background:var(--paper-2)}
+.cmp-note,.plan-note,.plans~p{color:var(--ink-3)}
+
+/* mockups use the same Varela Round */
+.fbpost,.fbmov,.fbapp,.rpt{font-family:'Varela Round','Heebo',system-ui,sans-serif}
+
+.fbmov mark.on:after,.pvsheet mark.on:after{display:none !important}
+
+/* navigation: a plain, steady UI sans (Heebo 500) */
+.top .nav a,.site-foot .fcol a:not(.btn):not(.brand){font-family:'Heebo',system-ui,sans-serif;font-weight:500;font-size:15.5px;letter-spacing:.01em}
+.top.open .nav a{font-weight:500;font-size:18px}
+.top .btn-sm,.site-foot .btn-sm{font-family:'Heebo',system-ui,sans-serif;font-weight:500}
+
+/* ===== v3 depth: scale, a thread through the stages, one moment of surprise ===== */
+.hero .phone-wrap{position:relative}
+.hero .phone{position:relative;z-index:1}
+.hero h1 em{color:var(--green)}
+/* stages: ghost numerals and a thread that fills as you arrive */
+.chap-text .n{font-size:84px !important;line-height:.9;font-weight:400;letter-spacing:0;color:var(--frame) !important;transition:color .9s ease;margin-bottom:6px}
+.chap-text .n:before{content:"0"}
+.chap-text .n:after{display:none}
+.chap.seen .chap-text .n{color:var(--green) !important}
+@media(min-width:800px){
+  .chap{position:relative}
+  .chap:before{content:"";position:absolute;left:50%;top:34px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1.5px var(--frame);z-index:2;transition:background .6s,box-shadow .6s}
+  .chap.seen:before{background:var(--green);box-shadow:0 0 0 4px rgba(15,122,77,.18)}
+  .chap:not(:last-child):after{content:"";position:absolute;left:50%;top:45px;width:1.5px;margin-left:-.75px;height:calc(100% + 96px - 11px);background:linear-gradient(var(--green),var(--green)) no-repeat top/100% 0,var(--line);transition:background-size 1.6s cubic-bezier(.3,.6,.2,1)}
+  .chap.seen:not(:last-child):after{background-size:100% 100%,auto}
+}
+/* the numbers get real scale */
+@media(min-width:800px){.n4c .big{font-size:62px;line-height:1.05}}
+.n4c .big{color:var(--green-deep) !important}
+.n4c{border-top:2px solid var(--ink)}
+/* small touches: arrow moves, kicker draws its line */
+.btn svg{transition:transform .25s ease}
+.btn:hover svg{transform:translateX(-4px)}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--green);font-weight:700}
+.kicker:after{content:"";width:28px;height:1.5px;background:var(--green);opacity:.5}
+
+/* ===== v3 logo colours: blue = you, gold = the search, green = the result ===== */
+:root{--lb:#1d6fa3;--lg:#e0a912;--lgn:#0f7a4d}
+.chap:nth-of-type(1){--c:var(--lb);--c2:var(--lg)}
+.chap:nth-of-type(2){--c:var(--lg);--c2:var(--lgn)}
+.chap:nth-of-type(3){--c:var(--lgn);--c2:var(--lb)}
+.chap:nth-of-type(4){--c:var(--lgn);--c2:var(--lb)}
+.chap.seen .chap-text .n{color:var(--c) !important}
+.chap:nth-of-type(4).seen .chap-text .n{background:linear-gradient(90deg,var(--lb),var(--lg) 55%,var(--lgn));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent !important}
+.chap:nth-of-type(4){--c:var(--lg)}
+.chap:nth-of-type(1){--cd:#1d6fa3}.chap:nth-of-type(2){--cd:#a87a0a}.chap:nth-of-type(3),.chap:nth-of-type(4){--cd:#0f7a4d}
+.anno-list li:before{color:var(--cd,var(--ink-3))}
+@media(min-width:800px){
+  .chap.seen:before{background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+  .chap:not(:last-child):after{background:linear-gradient(var(--c),var(--c2)) no-repeat top/100% 0,var(--line)}
+  .chap.seen:not(:last-child):after{background-size:100% 100%,auto}
+}
+/* one small signature: the three logo colours as a short rule above each section title */
+.kicker:after{width:30px;height:3px;border-radius:2px;opacity:1;background:linear-gradient(90deg,var(--lb) 0 33.3%,var(--lg) 33.3% 66.6%,var(--lgn) 66.6%)}
+.kicker{color:var(--ink-2)}
+/* the four numbers: one colour each, the last uses all three */
+.n4c{border-top:0;position:relative;padding-top:20px}
+.n4c:before{content:"";position:absolute;top:0;inset-inline:0;height:3px;border-radius:2px;background:var(--ink)}
+.n4c:nth-child(1):before{background:var(--lgn)}
+.n4c:nth-child(2):before{background:var(--lb)}
+.n4c:nth-child(3):before{background:var(--lg)}
+.n4c:nth-child(4):before{background:var(--ink)}
+.badge{background:var(--lg) !important;color:#2b2000 !important}
+.cmp-head .us{box-shadow:inset 0 -3px 0 var(--lgn)}
+@media(max-width:700px){.hero .trust li{padding-inline-start:14px}}
+
+/* ===== v3 cast: three partners, one colour each, everywhere ===== */
+:root{--c-y:#e0a912;--c-n:#0f7a4d;--c-f:#1d6fa3}
+.cast{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;font-size:15px;color:var(--ink-2)}
+.w{display:inline-flex;align-items:center;gap:8px}
+.w i{width:10px;height:10px;border-radius:50%;flex:none}
+.w-y i{background:var(--c-y)}.w-n i{background:var(--c-n)}.w-f i{background:var(--c-f)}
+.who{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 14px;font-size:13.5px;color:var(--ink-3);direction:rtl}
+/* stages stay one brand green; colour now means a partner, not a step */
+.chap:nth-of-type(n){--c:var(--c-n);--c2:var(--c-n);--cd:var(--c-n)}
+.chap:nth-of-type(4).seen .chap-text .n{background:none;-webkit-text-fill-color:currentColor;color:var(--c-n) !important}
+.chap.seen .chap-text .n{color:var(--c-n) !important}
+.n4c:nth-child(1):before{background:var(--c-n)}
+.n4c:nth-child(2):before{background:var(--c-y)}
+.n4c:nth-child(3):before{background:var(--c-f)}
+.n4c:nth-child(4):before{background:var(--ink)}
+
+/* scenes: each mockup is labelled by where the meeting happens */
+.chap-text .n{font-size:46px !important;line-height:1.1;direction:rtl;width:auto;margin-left:0;letter-spacing:0}
+.chap-text .n:before{content:none !important}
+@media(max-width:799px){.chap-text .n{font-size:38px !important}}
+/* ===== v3 parts: three partners, each gets its own part of the page ===== */
+.chap-text .n,.chap-text .who,.cast{display:none !important}
+.part{margin-top:96px;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px}
+.part:first-of-type{margin-top:56px}
+.part-t{font-family:'Varela Round','Heebo',sans-serif;font-size:clamp(38px,5vw,60px);line-height:1;display:inline-flex;align-items:center;gap:16px}
+.part-t:before{content:"";width:16px;height:16px;border-radius:50%;background:currentColor;flex:none}
+.part-y .part-t{color:var(--c-y)}.part-f .part-t{color:var(--c-f)}.part-n .part-t{color:var(--c-n)}
+.part p{font-size:19px;color:var(--ink-2);max-width:540px;margin:0}
+.part+.chap{margin-top:44px}
+.chap.c-y{--c:var(--c-y);--c2:var(--c-f);--cd:#a87a0a}
+.chap.c-f{--c:var(--c-f);--c2:var(--c-n);--cd:var(--c-f)}
+.chap.c-n{--c:var(--c-n);--c2:var(--c-n);--cd:var(--c-n)}
+@media(max-width:799px){.part{margin-top:64px}.part+.chap{margin-top:28px}}
+
+/* ===== v3 professional parts + the star ===== */
+.part-k{flex-basis:100%;font-size:13px;letter-spacing:.14em;color:var(--ink-3);font-weight:500;font-family:'Heebo',sans-serif}
+.part{align-items:center;position:relative}
+.part-yes{margin-inline-start:auto;font-family:'Varela Round',sans-serif;font-size:132px;line-height:.8;color:var(--c-y);order:5;padding-inline-end:6px}
+@media(max-width:799px){.part-yes{position:absolute;inset-inline-end:0;top:14px;font-size:84px}.part-p{max-width:none}}
+.chap.c-last{--c2:var(--c-f)}
+.chap.c-y{--c2:var(--c-n)}
+.chap.c-y1{--c2:var(--c-y)}
+.part-k{font-size:16px;letter-spacing:.04em;color:var(--ink-2)}
+.part-t{font-size:clamp(34px,4.4vw,54px)}
+
+/* hero headline: three fixed lines, one colour */
+.hero h1{font-size:clamp(26px,8vw,40px) !important;line-height:1.25;color:var(--ink)}
+.hero h1 span{display:block;white-space:nowrap}
+@media(min-width:900px){.hero h1{font-size:clamp(36px,3.6vw,48px) !important}}
+@media(max-width:700px){.hero .lead:not(.lead-m){display:block;order:2;font-size:16px;line-height:1.5;margin:0 0 10px}}
+
+/* part headers: ink title, colour only as a short rule and a small marker */
+.part-y{--pc:var(--c-y)}.part-n{--pc:var(--c-n)}.part-f{--pc:var(--c-f)}
+.part{border-top:1px solid var(--line);position:relative}
+.part:before{content:"";position:absolute;top:-1px;inset-inline-start:0;width:72px;height:3px;background:var(--pc)}
+.part .part-t{color:var(--ink) !important;gap:0}
+.part .part-t:before{display:none}
+.part .part-k{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink-2);letter-spacing:.02em}
+.part .part-k:before{content:"";width:9px;height:9px;border-radius:2px;background:var(--pc);flex:none}
+
+/* part descriptions as three short points */
+.part-ul{list-style:none;margin:0;padding:0;max-width:540px;display:grid;gap:6px}
+.part-ul li{position:relative;padding-inline-start:20px;font-size:18px;line-height:1.5;color:var(--ink-2)}
+.part-ul li:before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:8px;height:2px;background:var(--pc)}
+
+/* link from the chat opens Facebook, like any link would */
+.msg.lk{padding:4px 4px 6px}
+.lk .lkp{position:relative;border-radius:8px;overflow:hidden;background:#f0f2f5;margin:4px 0 5px}
+.lk .lkp img{display:block;width:100%;height:84px;object-fit:cover}
+.lk .lkp div{padding:6px 9px 7px}
+.lk .lkp small{display:block;color:#65676B;font-size:11px;direction:ltr;text-align:left}
+.lk .lkp b{display:block;font-size:12.5px;line-height:1.3;color:#050505;margin-top:1px}
+.lk .u{color:#027eb5;direction:ltr;text-align:left;font-size:11.5px;display:block;padding:0 4px;word-break:break-all}
+.lk .lkp .tap{position:absolute;top:30%;inset-inline-start:46%;width:38px;height:38px;border-radius:50%;background:rgba(0,100,224,.28);border:2px solid rgba(0,100,224,.6);opacity:0;transform:scale(.4)}
+.lk .lkp .tap.on{animation:tapr .8s ease-out}
+.viewer.fbapp{background:#F0F2F5;-webkit-backdrop-filter:none;backdrop-filter:none}
+.viewer.fbapp .vbar{display:none}
+.viewer.fbapp .vbody{justify-content:flex-start;align-items:stretch;padding:0;transform:none;overflow:hidden}
+.fbtop{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-size:13px;position:relative;z-index:1}
+.fbtop .bk{color:#0866FF;font-weight:700;direction:rtl}
+.fbtop .lg{font-weight:800;color:#0866FF;font-size:19px;letter-spacing:-.5px;direction:ltr}
+.fbgh{background:#fff;padding:9px 14px;font-weight:700;font-size:15px;color:#050505;border-bottom:1px solid #DDE2E8}
+.viewer.fbapp .fbpost{max-width:none;width:100%;border-radius:0;box-shadow:none;margin-top:8px}
+
+.lk .lkp.g{display:flex;align-items:center;gap:9px;padding:7px 9px}
+.lk .lkp.g div{padding:0;flex:1;min-width:0}
+.lk .lkp.g .gimg{width:46px;height:46px}
+.lk .lkp small.rt{direction:rtl;text-align:right}
+.viewer.fbapp .fbgp{flex:1;display:flex;flex-direction:column;background:#fff;min-height:0}
+.viewer.fbapp .fbgp .pvbody{overflow:hidden}
+.pvbtn .jn.sent{background:#E7F3FF;color:#0866FF}
+.wa-head .av img.nm,.mini-head i img.nm{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.fbpost .newtxt,.vbody .newtxt{background:rgba(245,197,79,.7);border-radius:4px;padding:0 2px}
+.thumb .newtxt{background:rgba(245,197,79,.7)}
+.rpt.bzc .learn{margin:.3em 0}
+.rpt.bzc .chips{margin-top:.5em}
+.rpt .learn .chips span{background:#fff;border:1px solid #DDE2E8;color:#0A1317;font-size:.85em;padding:.2em .8em}
+.rpt.bzc .pt{display:flex;align-items:flex-start;gap:.55em;font-size:.92em;margin:.4em 0 0;line-height:1.3}
+.rpt.bzc .pt svg{flex:none;width:1.05em;height:1.05em;margin-top:.1em;color:#1f9d55}
+.rpt.bzc .cr{display:flex;align-items:center;gap:.6em;font-size:.95em;margin:.5em 0 0;font-weight:600}
+.rpt.bzc .cr svg{flex:none;width:1.1em;height:1.1em;color:#0866FF}
+.rpt.bzc .cr span{unicode-bidi:plaintext}
+.thumb .rpt.bzc{font-size:10px}
+.thumb .rpt.bzc mark[data-n="2"],.thumb .rpt.bzc mark[data-n="3"],.thumb .rpt.bzc .ct{display:none}
+.vbody .rpt.bzc{font-size:12.5px;max-width:300px}
+/* a picture opens like a normal picture on a phone: no close button, no title bar */
+.viewer .vbar{display:none}
+.viewer mark.tg{border-radius:4px;padding:0 2px;transition:background .4s}
+.viewer mark.tg.blk{display:block;padding:0}
+.viewer mark.tg.on{background:rgba(245,197,79,.75);color:#0A1317;box-shadow:0 0 0 3px rgba(245,197,79,.75)}
+.viewer mark.tg.on:after{display:none !important}
+.rpt mark.tg.on{background:rgba(245,197,79,.35);box-shadow:0 0 0 3px rgba(245,197,79,.9)}
+.rpt .chips{display:flex;flex-wrap:wrap;gap:.4em}
+.rpt .chips em{font-style:normal;background:#fff;border:1px solid #DDE2E8;border-radius:999px;padding:.2em .8em;font-size:.85em;font-weight:600}
+.fbpost .body p{margin:0 0 .7em}
+.fbpost .body p:last-of-type{margin-bottom:.5em}
+.plk div{margin:.15em 0;line-height:1.45}
+.plk u{text-decoration:none;color:#0866FF;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.thumb .plk div:nth-child(n+2){display:none}
+.vbody .fbpost{font-size:13.5px}
+.vbody .fbpost .body{font-size:13.5px;line-height:1.4}
+.vbody .pphoto{height:104px}
+#vw1 .vbody,#vw5 .vbody{padding-bottom:58px}
+.vbody .fbpost{font-size:12.5px}
+.vbody .fbpost .body{font-size:12.5px;line-height:1.38}
+.vbody .fbpost .h{padding-block:8px}
+.vbody .pphoto{height:84px}
+.vbody .fbact{font-size:12px}
+.vbody>*{margin-block:auto}
+.rpt mark.tg.on{background:rgba(245,197,79,.55);box-shadow:0 0 0 3px rgba(245,197,79,.95)}
+.rpt mark.tg.on .learn{background:rgba(255,255,255,.75)}
+.viewer .newtxt.on{box-shadow:0 0 0 3px rgba(245,197,79,.95)}
+.viewer mark.on .newtxt{box-shadow:none}
+.hl{background:rgba(245,197,79,.6) !important;box-shadow:0 0 0 3px rgba(245,197,79,.95)}
+.fbsheet.page .qq .ta.hl{background:rgba(245,197,79,.6)}
+.fbsheet.page .sintro.done{background:#E7F3FF;color:#0866FF;border-radius:8px;padding:10px 12px;font-weight:600}
+.sfoot .ssend.sentf{background:#E7F3FF;color:#0866FF}
+.fbsheet.page.under{top:46px;border-radius:0;z-index:6}
+.fbsheet.page.under .shead{padding:8px 12px 10px}
+.fbsheet.page.under .grab{display:none}
+.viewer.fbapp .vbody>*{margin-block:0}
+.fbsheet.page.under .sbody{padding-top:62px}
+.fbsheet.page.under .qq{margin-bottom:10px}
+.fbsheet.page.under .qq .opt{padding:7px 2px}
+.fbsheet.page.under .qq label{margin-bottom:5px}
+.fbsheet.page.under .sbody{padding-top:62px}
+.fbsheet.page.under .fgrp{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fbsheet.page.under .fgrp .gimg{width:44px;height:44px;border-radius:10px}
+.fbsheet.page.under .fgrp b{display:block;font-size:15px;color:#050505}
+.fbsheet.page.under .fgrp small{color:#65676B;font-size:12.5px}
+.fbsheet.page.under .sintro{font-size:13.5px;margin:0 0 12px}
+.frules{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:14px;color:#050505}
+.frules i{flex:none;width:22px;height:22px;border-radius:5px;background:#0866FF;display:grid;place-items:center}
+.frules i svg{width:15px;height:15px}
+.hero .hero-mark{margin-bottom:38px !important}
+@media(max-width:700px){.hero .hero-mark{margin-bottom:22px !important}}
+@keyframes rqin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.msg .wl{color:#027eb5;direction:ltr;unicode-bidi:isolate;display:inline-block;border-radius:4px;transition:background .2s}
+.msg .wl.press{background:#cfe8f7}
+/* yellow marking is a frame only, never a filled block */
+.viewer mark.on,.viewer mark.tg.on,.rpt mark.tg.on,.pvsheet mark.on{background:transparent !important;box-shadow:0 0 0 3px rgba(245,197,79,.95) !important;border-radius:6px}
+.rpt mark.tg.on .learn{background:#F0F2F5}
+.hl,.fbsheet.page .qq .ta.hl,.rqp .qa.hl{background:transparent !important;box-shadow:0 0 0 3px rgba(245,197,79,.95) !important}
+.fbpost .newtxt,.vbody .newtxt,.thumb .newtxt,.viewer .newtxt.on{background:transparent !important;box-shadow:0 0 0 2px rgba(245,197,79,.95) !important;border-radius:4px}
+.msg .wl{overflow-wrap:anywhere;font-size:.9em}
+.fbsheet.page.under{background:#F0F2F5}
+.rqp{flex:1;overflow:hidden;background:#F0F2F5;display:flex;flex-direction:column;font-family:"Segoe UI Historic","Segoe UI",Helvetica,Arial,sans-serif}
+.rqp>*{animation:rqin .5s ease-out both}
+.rqp>*:nth-child(2){animation-delay:.07s}.rqp>*:nth-child(3){animation-delay:.14s}.rqp>*:nth-child(4){animation-delay:.22s}
+@keyframes rqin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rqp .rcov{height:86px;flex:none;overflow:hidden;background:#dfe8e2}
+.rqp .rcov svg{display:block;width:100%;height:100%}
+.rqp .rhead{background:#fff;padding:12px 16px 10px;flex:none}
+.rqp .rhead b{display:block;font-size:20px;line-height:1.2;color:#050505;font-weight:700}
+.rqp .rhead small{display:flex;align-items:center;gap:5px;margin-top:3px;color:#65676B;font-size:13px}
+.rqp .rhead small svg{width:14px;height:14px;color:#65676B}
+.rqp .rbtns{display:flex;gap:8px;margin-top:12px}
+.rqp .rb1{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;background:#E4E6EB;color:#050505;font-weight:700;font-size:14.5px;border-radius:8px;padding:9px 0}
+.rqp .rb1 svg{width:16px;height:16px}
+.rqp .rb2{flex:none;width:44px;background:#E4E6EB;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:3px}
+.rqp .rb2 i{width:4px;height:4px;border-radius:50%;background:#050505}
+.rqp .rtabs{display:flex;background:#fff;border-top:1px solid #E4E6EB;padding:0 8px;flex:none}
+.rqp .rtabs span{padding:10px 14px 9px;font-size:14px;font-weight:600;color:#65676B;border-bottom:3px solid transparent}
+.rqp .rtabs span.on{color:#0866FF;border-bottom-color:#0866FF}
+.rqp .rans{background:#fff;margin:8px 8px 0;padding:11px 14px 4px;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.12);flex:none}
+.rqp .rans h6{margin:0 0 2px;font-size:15px;font-weight:700;color:#050505}
+.rqp .qa{padding:8px 10px;margin:0 -10px;border-radius:8px}
+.rqp .qa small{display:block;font-size:12px;color:#65676B;margin-bottom:1px}
+.rqp .qa b{display:block;font-size:14.5px;font-weight:600;color:#050505;line-height:1.3}
+.rqp .qa+.qa{border-top:1px solid #EEF0F2;border-radius:0}
+.rqp .qa.hl{border-top-color:transparent;border-radius:8px}
+.plan2 .badge.soft{background:#eceee9 !important;color:var(--ink-2) !important}
+.plan2 .amount{padding-bottom:18px;border-bottom:1px solid #e3e6ea;margin-bottom:0}
+.plan2 ul{margin-top:22px}
+.plan2 li:first-child{padding-bottom:14px;border-bottom:1px dashed #e3e6ea}
+.plan2.biz .amount-text{font-size:26px}
+.plan2 ul{gap:11px}
+.plan2 li{font-size:15.5px;line-height:1.4;font-weight:400}
+.plan2 li b{font-size:15.5px}
+.plan2 li:first-child{padding-bottom:12px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:#0b3d2e;color:#fff;padding:10px 16px;border-radius:8px;z-index:1000;text-decoration:none}.skip:focus{top:12px;outline:3px solid #F4D853}
+.field.agree{margin:6px 0 16px}
+.field.agree .consent{display:flex;align-items:flex-start;gap:12px;margin:0;font-weight:400;font-size:15px;line-height:1.55;color:var(--ink-2);cursor:pointer}
+.field.agree .consent input{flex:none;width:22px;height:22px;min-height:0;padding:0;margin:2px 0 0;border:0;border-radius:4px;box-shadow:none;accent-color:#0f7a4d;cursor:pointer}
+.field.agree .consent input:focus-visible{outline:3px solid #1d6fa3;outline-offset:2px}
+.field.agree .consent a{color:var(--green);text-decoration:underline}
+.field.agree .err{margin-top:6px;margin-inline-start:34px;text-align:start}
+.field.agree.bad .consent input{outline:2px solid var(--rose);outline-offset:2px}
+.cookie-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:640px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(20,33,27,.18);padding:16px;font-size:15px;line-height:1.55}
+.cookie-bar[hidden]{display:none}
+.cookie-bar p{margin:0 0 12px}
+.cookie-bar a{color:var(--blue-deep)}
+.cookie-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cookie-bar button{font:inherit;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.cookie-bar button[data-consent="all"]{background:var(--green);border-color:var(--green);color:#fff}
+.cookie-settings{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+</style>
+<meta property="og:url" content="https://collabo-ai.com/">
+<meta property="og:image" content="https://collabo-ai.com/og-image.png">
+<link rel="canonical" href="https://collabo-ai.com/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Collabo AI">
+<meta property="og:site_name" content="Collabo AI">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:title" content="Collabo AI: סוכן AI לפרסום בפייסבוק">
+<meta name="twitter:description" content="שולחים לנעם תמונה ומשפט בוואטסאפ. הוא כותב פוסט לכל קבוצה ומפרסם רק אחרי שאישרתם. 4 ימי ניסיון חינם.">
+<meta name="twitter:image" content="https://collabo-ai.com/og-image.png">
+<link rel="alternate" hreflang="he" href="https://collabo-ai.com/">
+<link rel="alternate" hreflang="x-default" href="https://collabo-ai.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://collabo-ai.com/#org","name":"Collabo AI","url":"https://collabo-ai.com/","logo":"https://collabo-ai.com/logo.svg","image":"https://collabo-ai.com/og-image.png"},{"@type":"WebSite","@id":"https://collabo-ai.com/#site","url":"https://collabo-ai.com/","name":"Collabo AI","inLanguage":"he-IL","publisher":{"@id":"https://collabo-ai.com/#org"}},{"@type":"SoftwareApplication","@id":"https://collabo-ai.com/#noam","name":"נעם, סוכן הפרסום של Collabo AI","applicationCategory":"BusinessApplication","operatingSystem":"WhatsApp","inLanguage":"he-IL","description":"סוכן AI שמפרסם את העסק שלכם בקבוצות פייסבוק: שולחים הודעה בוואטסאפ, מאשרים כל פוסט, והוא מפרסם פוסט אחר בכל קבוצה.","url":"https://collabo-ai.com/","publisher":{"@id":"https://collabo-ai.com/#org"},"offers":[{"@type":"Offer","name":"התחלה","price":"99","priceCurrency":"ILS","description":"עד 2 פוסטים ביום, לחודש, לפני מע\"מ"},{"@type":"Offer","name":"מלא","price":"350","priceCurrency":"ILS","description":"עד 5 פוסטים ביום, לחודש, לפני מע\"מ"}]},{"@type":"FAQPage","inLanguage":"he-IL","mainEntity":[{"@type":"Question","name":"האם זה מסכן את הפרופיל שלי בפייסבוק?","acceptedAnswer":{"@type":"Answer","text":"יש סיכון, ואי אפשר לבטל אותו לגמרי. הפרסום יוצא מהפרופיל שלכם, ופייסבוק היא שמחליטה מה מותר. נעם מפרסם עד התקרה היומית של התוכנית, פוסט אחר בכל קבוצה, ורק אחרי אישורכם. כל מה שקורה מופיע בדוח הערב."}},{"@type":"Question","name":"זה לא נראה כמו ספאם?","acceptedAnswer":{"@type":"Answer","text":"ספאם הוא אותה פרסומת בכל מקום. נעם כותב לכל קבוצה פוסט אחר, לפי הנושא והאזור שלה, ואתם רואים אותו לפני הפרסום."}},{"@type":"Question","name":"אני לא טכני. זה מסובך?","acceptedAnswer":{"@type":"Answer","text":"לא. הכול בוואטסאפ, בעברית, בלי אפליקציה ובלי לוח בקרה. מספרים על העסק בהודעה קולית או בכתב ומקבלים כרטיס עסק לבדיקה. את החיבור לפייסבוק עושים פעם אחת, בליווי אישי. אחר כך רק מאשרים."}},{"@type":"Question","name":"כמה זה עולה, ומה קורה אחרי הניסיון?","acceptedAnswer":{"@type":"Answer","text":"יש שלוש תוכניות. התחלה: 99 ש\"ח לחודש + מע\"מ, עד 2 פוסטים ביום. מלא: 350 ש\"ח לחודש + מע\"מ, עד 5 פוסטים ביום. לחברות ועסקים המחיר נקבע בשיחה. ארבעת הימים הראשונים חינם, ואחריהם אין התחייבות לתקופה. אין תשלום נפרד לכל פוסט או קבוצה."}},{"@type":"Question","name":"הפוסטים עולים מהפרופיל שלי?","acceptedAnswer":{"@type":"Answer","text":"כן. הם עולים מהפרופיל שלכם, בשמכם, ולא מחשבון של Collabo. מחברים אותו פעם אחת, בליווי אישי."}},{"@type":"Question","name":"מה אם פוסט לא מוצא חן בעיניי?","acceptedAnswer":{"@type":"Answer","text":"כותבים לנעם מה לשנות, למשל ״קצר מדי״ או ״תוריד את הכתובת״. הוא כותב מחדש ומראה שוב. פוסט לא עולה עד שאמרתם ״כן״."}},{"@type":"Question","name":"מי עונה ללקוחות שמגיבים?","acceptedAnswer":{"@type":"Answer","text":"תגובות ופניות של לקוחות מגיעות אליכם בדוח הערב. אתם רואים מי פנה וממשיכים איתו. נעם לא עונה בשמכם בלי שביקשתם."}},{"@type":"Question","name":"אפשר לבטל או לעצור?","acceptedAnswer":{"@type":"Answer","text":"אפשר לבטל בכל עת, בלי התחייבות לתקופה. מה שכבר עלה נשאר בקבוצות. ואם אתם לא מאשרים פוסט, הוא לא עולה."}},{"@type":"Question","name":"מה אני מקבל מנעם בכל יום?","acceptedAnswer":{"@type":"Answer","text":"דוח וואטסאפ כל ערב: מה פורסם, מה ממתין לאישורכם, תגובות ופניות של לקוחות, ומה נעם למד לבחירת הקבוצות הבאות. צפיות מופיעות רק אם יש לכם פרופיל מקצועי חינמי בפייסבוק."}},{"@type":"Question","name":"איך נעם בוחר קבוצות?","acceptedAnswer":{"@type":"Answer","text":"לפי תחום העסק והאזור. הוא בודק את הנושא של כל קבוצה ואת מיקום החברים. בקבוצה הראשונה הוא פותח את הדף, קורא את ״אודות״, מבקש להצטרף ועונה לשאלות האדמינים לפי כרטיס העסק."}},{"@type":"Question","name":"מה אם נעם טעה בפרטי העסק?","acceptedAnswer":{"@type":"Answer","text":"אחרי ההודעה הקולית אתם מקבלים כרטיס עסק עם הפרטים. מתקנים אותו לפני הפוסט הראשון. כל פוסט וכל תשובה לאדמינים נכתבים ממנו."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#top">דלגו לתוכן</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f5"/><stop offset="1" stop-color="#e3f3fc"/></linearGradient>
+
+
+
+
+
+
+
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 V21 H14.5 V14.5 H9.5 V21 H3 Z" fill="currentColor"/></symbol>
+<symbol id="i-friends" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6" fill="currentColor"/><path d="M2 20 C2 15 5.5 13.5 9 13.5 C12.5 13.5 16 15 16 20 Z" fill="currentColor"/><circle cx="17" cy="9" r="3" fill="currentColor" opacity=".6"/><path d="M15.5 14 C19.5 13.5 22 15.5 22 20 H18 C18 17 17 15 15.5 14 Z" fill="currentColor" opacity=".6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9 L16 12 L10 15 Z" fill="currentColor"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9 L5 4 H19 L21 9 V20 H3 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 9 H21" stroke="currentColor" stroke-width="2"/><rect x="9" y="13" width="6" height="7" fill="currentColor"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3 C8 3 6 6 6 10 V14 L4 17 H20 L18 14 V10 C18 6 16 3 12 3 Z" fill="currentColor"/><circle cx="12" cy="20" r="2" fill="currentColor"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21 C4 15 8 14 12 14 C16 14 20 15 20 21 Z" fill="currentColor"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="av-alon" viewBox="0 0 40 40"><defs><linearGradient id="avbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe3f7"/><stop offset="1" stop-color="#eaf4fc"/></linearGradient></defs><rect width="40" height="40" fill="url(#avbg)"/><path d="M3 41 C4 31 11 28 20 28 C29 28 36 31 37 41 Z" fill="#2f6db5"/><path d="M15 28 L20 34 L25 28 Z" fill="#fff"/><path d="M17.5 28 L20 31 L22.5 28" fill="#e9eff6"/><rect x="17.2" y="22" width="5.6" height="7" rx="2" fill="#e3b690"/><ellipse cx="12.6" cy="17" rx="1.7" ry="2.6" fill="#e9bf98"/><ellipse cx="27.4" cy="17" rx="1.7" ry="2.6" fill="#e9bf98"/><ellipse cx="20" cy="16.5" rx="7.4" ry="9" fill="#f3cba4"/><path d="M12.4 15 C11.6 7.4 18 5.2 21.5 6 C26.6 6.4 28.8 10.4 27.6 15 C26.4 12.4 24.8 11.2 22 11 C18 10.6 14.2 11.6 12.4 15 Z" fill="#3a2a1f"/><path d="M15.4 14.2 q2-1.4 4 0 M21.4 14.2 q2-1.4 4 0" stroke="#3a2a1f" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="17.4" cy="16.4" r="1" fill="#2b2118"/><circle cx="22.6" cy="16.4" r="1" fill="#2b2118"/><path d="M20 17.4 q-1 2.8 .6 3.2" stroke="#d3a47c" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M16.6 22 q3.4 3 6.8 0" stroke="#a45a4a" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M13.4 19.4 q1 7 6.6 7.4 q5.6-.4 6.6-7.4 q-1 4-6.6 4.2 q-5.6-.2-6.6-4.2Z" fill="#6a4a36" opacity=".28"/></symbol><symbol id="av-alon-w" viewBox="0 0 40 40"><defs><linearGradient id="avbgw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E6EA"/><stop offset="1" stop-color="#F0F2F5"/></linearGradient></defs><rect width="40" height="40" fill="url(#avbgw)"/><path d="M3 41 C4 31 11 28 20 28 C29 28 36 31 37 41 Z" fill="#8a9097"/><path d="M15 28 L20 34 L25 28 Z" fill="#fff"/><path d="M17.5 28 L20 31 L22.5 28" fill="#e4e6ea"/><rect x="17.2" y="22" width="5.6" height="7" rx="2" fill="#e3b690"/><ellipse cx="12.6" cy="17" rx="1.7" ry="2.6" fill="#e9bf98"/><ellipse cx="27.4" cy="17" rx="1.7" ry="2.6" fill="#e9bf98"/><ellipse cx="20" cy="16.5" rx="7.4" ry="9" fill="#f3cba4"/><path d="M12.4 15 C11.6 7.4 18 5.2 21.5 6 C26.6 6.4 28.8 10.4 27.6 15 C26.4 12.4 24.8 11.2 22 11 C18 10.6 14.2 11.6 12.4 15 Z" fill="#3a2a1f"/><path d="M15.4 14.2 q2-1.4 4 0 M21.4 14.2 q2-1.4 4 0" stroke="#3a2a1f" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="17.4" cy="16.4" r="1" fill="#2b2118"/><circle cx="22.6" cy="16.4" r="1" fill="#2b2118"/><path d="M20 17.4 q-1 2.8 .6 3.2" stroke="#d3a47c" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M16.6 22 q3.4 3 6.8 0" stroke="#a45a4a" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M13.4 19.4 q1 7 6.6 7.4 q5.6-.4 6.6-7.4 q-1 4-6.6 4.2 q-5.6-.2-6.6-4.2Z" fill="#6a4a36" opacity=".28"/></symbol><symbol id="art-city" viewBox="40 0 80 80" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cs1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb8ee"/><stop offset="1" stop-color="#dff1fb"/></linearGradient></defs><rect width="160" height="80" fill="url(#cs1)"/><circle cx="116" cy="17" r="8" fill="#ffd25a"/><circle cx="116" cy="17" r="12" fill="#ffd25a" opacity=".25"/><path d="M18 22 q10-5 20 0 q8-4 16 1 q-6 4-14 3 q-8 3-22-4z" fill="#fff" opacity=".85"/><rect x="6" y="40" width="22" height="36" fill="#8db4d6"/><rect x="30" y="34" width="20" height="42" fill="#9cc0de"/><rect x="108" y="38" width="22" height="38" fill="#8db4d6"/><rect x="132" y="42" width="24" height="34" fill="#9cc0de"/><rect x="9" y="44" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="16" y="44" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="9" y="52" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="16" y="52" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="9" y="60" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="16" y="60" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="9" y="68" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="16" y="68" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="33" y="38" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="40" y="38" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="33" y="46" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="40" y="46" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="33" y="54" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="40" y="54" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="33" y="62" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="40" y="62" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="111" y="42" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="118" y="42" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="111" y="50" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="118" y="50" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="111" y="58" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="118" y="58" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="111" y="66" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="118" y="66" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="135" y="46" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="142" y="46" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="149" y="46" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="135" y="54" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="142" y="54" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="149" y="54" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="135" y="62" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="142" y="62" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="149" y="62" width="3.4" height="4.4" rx=".6" fill="#e8f3fb"/><rect x="48" y="30" width="26" height="46" fill="#3f6fa3"/><rect x="48" y="30" width="26" height="4" fill="#2f5a8a"/><rect x="51" y="38" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="58" y="38" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="65" y="38" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="51" y="46" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="58" y="46" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="65" y="46" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="51" y="54" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="58" y="54" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="65" y="54" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="51" y="62" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="58" y="62" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="65" y="62" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="76" y="20" width="28" height="56" fill="#2f5d8f"/><rect x="76" y="20" width="28" height="4" fill="#244b76"/><rect x="88" y="12" width="4" height="8" fill="#244b76"/><rect x="79" y="28" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="86" y="28" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="93" y="28" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="79" y="36" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="86" y="36" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="93" y="36" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="79" y="44" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="86" y="44" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="93" y="44" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="79" y="52" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="86" y="52" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="93" y="52" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="79" y="60" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="86" y="60" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="93" y="60" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="79" y="68" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="86" y="68" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="93" y="68" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="104" y="36" width="20" height="40" fill="#4a7db3"/><rect x="107" y="40" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="114" y="40" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="107" y="48" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="114" y="48" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="107" y="56" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="114" y="56" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="107" y="64" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect x="114" y="64" width="3.4" height="4.4" rx=".6" fill="#cfe6f7"/><rect y="74" width="160" height="6" fill="#6fbf8a"/><rect y="74" width="160" height="1.5" fill="#58a874"/><circle cx="38" cy="70" r="6" fill="#4fae6f"/><rect x="37" y="70" width="2" height="6" fill="#7a5a3a"/><circle cx="132" cy="69" r="7" fill="#4fae6f"/><rect x="131" y="69" width="2" height="7" fill="#7a5a3a"/></symbol><symbol id="art-sofa" viewBox="40 0 80 80" preserveAspectRatio="xMidYMid slice"><rect width="160" height="80" fill="#f3e6d2"/><rect y="56" width="160" height="24" fill="#d9bf98"/><rect y="55" width="160" height="2" fill="#c7a97c"/><rect x="16" y="10" width="30" height="34" fill="#bfe0f5" stroke="#fff" stroke-width="3"/><path d="M31 10 V44 M16 27 H46" stroke="#fff" stroke-width="2"/><rect x="8" y="6" width="9" height="42" fill="#d98c6a"/><rect x="45" y="6" width="9" height="42" fill="#d98c6a"/><rect x="108" y="14" width="18" height="24" fill="#fff" stroke="#8a6b47" stroke-width="2"/><rect x="112" y="18" width="10" height="16" fill="#e6b45a"/><rect x="130" y="20" width="16" height="12" fill="#fff" stroke="#8a6b47" stroke-width="2"/><rect x="133" y="23" width="10" height="6" fill="#7fc0a0"/><ellipse cx="80" cy="70" rx="40" ry="6" fill="#c9674f" opacity=".85"/><rect x="52" y="30" width="56" height="22" rx="7" fill="#b87a4e"/><rect x="46" y="42" width="68" height="16" rx="6" fill="#c98a5b"/><rect x="42" y="36" width="12" height="24" rx="5" fill="#a96a40"/><rect x="106" y="36" width="12" height="24" rx="5" fill="#a96a40"/><rect x="56" y="38" width="22" height="14" rx="4" fill="#e0a672"/><rect x="82" y="38" width="22" height="14" rx="4" fill="#e0a672"/><rect x="60" y="32" width="14" height="12" rx="4" fill="#5fa58a" transform="rotate(-8 67 38)"/><rect x="48" y="58" width="4" height="6" fill="#5a3a22"/><rect x="108" y="58" width="4" height="6" fill="#5a3a22"/><rect x="136" y="26" width="2.4" height="38" fill="#6b5a46"/><path d="M128 26 L146 26 L142 14 L132 14 Z" fill="#f2c24e"/><ellipse cx="137" cy="64" rx="6" ry="1.8" fill="#6b5a46"/></symbol><symbol id="art-design" viewBox="40 0 80 80" preserveAspectRatio="xMidYMid slice"><rect width="160" height="80" fill="#1d3b63"/><path d="M0 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M10 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M20 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M30 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M40 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M50 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M60 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M70 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M80 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M90 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M100 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M110 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M120 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M130 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M140 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M150 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M160 0 V80" stroke="#2c5282" stroke-width=".6"/><path d="M0 0 H160" stroke="#2c5282" stroke-width=".6"/><path d="M0 10 H160" stroke="#2c5282" stroke-width=".6"/><path d="M0 20 H160" stroke="#2c5282" stroke-width=".6"/><path d="M0 30 H160" stroke="#2c5282" stroke-width=".6"/><path d="M0 40 H160" stroke="#2c5282" stroke-width=".6"/><path d="M0 50 H160" stroke="#2c5282" stroke-width=".6"/><path d="M0 60 H160" stroke="#2c5282" stroke-width=".6"/><path d="M0 70 H160" stroke="#2c5282" stroke-width=".6"/><path d="M0 80 H160" stroke="#2c5282" stroke-width=".6"/><rect x="48" y="12" width="64" height="54" fill="none" stroke="#fff" stroke-width="2"/><path d="M48 40 H78 M78 12 V30 M78 44 V66 M96 40 H112 M96 40 V66" stroke="#fff" stroke-width="2" fill="none"/><path d="M78 30 a8 8 0 0 1 8 8" stroke="#8fd3ff" stroke-width="1.3" fill="none"/><path d="M96 66 a8 8 0 0 1 -8 -8" stroke="#8fd3ff" stroke-width="1.3" fill="none"/><rect x="52" y="16" width="14" height="9" fill="none" stroke="#8fd3ff" stroke-width="1.4"/><circle cx="104" cy="52" r="5" fill="none" stroke="#8fd3ff" stroke-width="1.4"/><rect x="8" y="14" width="10" height="52" fill="#f5c54f"/><path d="M8 16 H12" stroke="#8a6a10" stroke-width=".8"/><path d="M8 20 H12" stroke="#8a6a10" stroke-width=".8"/><path d="M8 24 H15" stroke="#8a6a10" stroke-width=".8"/><path d="M8 28 H12" stroke="#8a6a10" stroke-width=".8"/><path d="M8 32 H12" stroke="#8a6a10" stroke-width=".8"/><path d="M8 36 H12" stroke="#8a6a10" stroke-width=".8"/><path d="M8 40 H12" stroke="#8a6a10" stroke-width=".8"/><path d="M8 44 H15" stroke="#8a6a10" stroke-width=".8"/><path d="M8 48 H12" stroke="#8a6a10" stroke-width=".8"/><path d="M8 52 H12" stroke="#8a6a10" stroke-width=".8"/><path d="M8 56 H12" stroke="#8a6a10" stroke-width=".8"/><path d="M8 60 H12" stroke="#8a6a10" stroke-width=".8"/><path d="M8 64 H15" stroke="#8a6a10" stroke-width=".8"/><g transform="translate(128 58) rotate(-35)"><rect x="0" y="-3" width="28" height="6" fill="#f5c54f"/><path d="M28 -3 L36 0 L28 3Z" fill="#f1d4a8"/><path d="M33 -1 L36 0 L33 1Z" fill="#2a2a2a"/><rect x="-5" y="-3" width="5" height="6" fill="#e07a6a"/></g></symbol><symbol id="i-like" viewBox="0 0 24 24"><path d="M2 10 H6 V21 H2 Z M8 10 L12 3 C14 3 15 4.4 14.6 6 L14 9 H20 C21.4 9 22.4 10.4 22 11.8 L20 19 C19.7 20.2 18.7 21 17.5 21 H8 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol><symbol id="i-comment" viewBox="0 0 24 24"><path d="M4 4 H20 A2 2 0 0 1 22 6 V15 A2 2 0 0 1 20 17 H11 L6 21 V17 H4 A2 2 0 0 1 2 15 V6 A2 2 0 0 1 4 4 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M14 4 L22 11 L14 18 V13.5 C8 13.5 4.5 15.5 2 20 C3 13 7 9 14 8.5 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12 H21 M12 3 C8 7 8 17 12 21 M12 3 C16 7 16 17 12 21" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol><symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol></defs></svg>
+
+
+<header class="top" id="topbar">
+  <div class="wrap">
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="תפריט"><span></span></button>
+    <nav class="nav" id="nav" aria-label="ניווט ראשי">
+      <a href="#how">איך זה עובד</a>
+      <a href="#compare">למה נעם</a>
+      <a href="#price">מחירים</a>
+      <a href="#faq">שאלות נפוצות</a>
+    </nav>
+    <div class="top-act">
+    </div>
+    <a href="#top" class="brand" aria-label="Collabo AI, חזרה לראש הדף"><img src="logo-tight.svg" alt="" width="52" height="52"><span class="brand-name">Collabo<em>AI</em></span></a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="hero-mark">
+        <div class="lockup"><img src="logo-tight.svg" alt="" width="72" height="72"><b>Collabo<em>AI</em></b></div>
+        <p>נעם, סוכן הפרסום שלכם בפייסבוק</p>
+      </div>
+      <h1><span>השליטה אצלכם,</span><span>הביצוע אצל נעם,</span><span>הלקוחות בפייסבוק</span></h1>
+      <p class="lead">הודעה אחת בוואטסאפ, והעסק שלכם מפורסם בעשרות קבוצות פייסבוק חדשות בכל שבוע.</p>
+      <p class="lead lead-m">הודעה אחת בוואטסאפ, והעסק שלכם מפורסם בעשרות קבוצות פייסבוק חדשות בכל שבוע.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary js-wa" href="#contact" data-cta="hero_whatsapp">דברו איתנו בוואטסאפ
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+        </a>
+      </div>
+      <ul class="trust">
+        <li>ביטול בכל עת, בלי התחייבות</li>
+      </ul>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone" aria-label="דוגמה לשיחת וואטסאפ עם נעם">
+        <div class="screen">
+          <div class="wa-head"><div class="av"><img class="nm" src="photos/noam.jpg" alt=""></div><div><b>נעם, סוכן הפרסום</b><small>מחובר</small></div></div>
+          <div class="chat" id="chat" role="log" aria-live="off"></div>
+          <div class="wa-foot"><span>הודעה</span><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PAIN -->
+
+<!-- 3. THE STORY: one business, from one message to the evening report -->
+<section class="story" id="how">
+  <div class="wrap">
+<span class="kicker">איך זה עובד</span>
+<h2>שלושה חלקים, <em>מערכת אחת</em></h2>
+<div class="cast"><span class="w w-y"><i></i>אתם, בעלי העסק</span><span class="w w-n"><i></i>נעם, סוכן ה-AI</span><span class="w w-f"><i></i>פייסבוק, הקבוצות</span></div>
+<div class="part part-y"><span class="part-k">אתם</span><span class="part-t">הקול והשליטה</span><ul class="part-ul"><li>מספרים על העסק, השירות והאזור, פעם אחת</li><li>רואים כל פוסט לפני שהוא עולה</li><li>עונים ״כן״, ״לא״ או מה לשנות</li></ul></div>
+<div class="chap flip c-y"><div class="chap-text"><span class="n">בוואטסאפ</span><div class="who"><span class="w w-y"><i></i>אתם</span><span class="w w-n"><i></i>נעם</span></div><p>שולחים לנעם הקלטה אחת על העסק, והוא בונה ממנה כרטיס עסק וכותב פוסט ראשון. שום דבר לא עולה בלי שאתם מאשרים.</p><ol class="anno-list" id="annolist1"><li data-n="1"><b>מספרים פעם אחת.</b> הקלטה קצרה על העסק, ומשם נבנה כרטיס העסק.</li><li data-n="2"><b>בוחרים נושא ותמונה.</b> נעם כותב מהם פוסט, והוא מגיע אליכם קודם.</li><li data-n="3"><b>״כן״ שלכם מעלה אותו.</b> ואז נעם שולח קישור לפוסט בקבוצה.</li></ol></div><div class="chap-visual"><div class="mini big wa-live" id="wamov" role="img" aria-label="הדגמה מונפשת: נעם שואל את אלון שאלה אחת בכל פעם ובונה את כרטיס העסק עד שהוא מוכן"></div></div></div>
+<div class="part part-n"><span class="part-k">נעם</span><span class="part-t">הביצוע</span><ul class="part-ul"><li>עוקב אחרי התגובות והפניות מכל פוסט, ומדווח בסוף כל יום</li><li>מנתח מה עבד ומה פחות, בכל קבוצה</li><li>משפר את הפוסטים הבאים וממשיך לפרסם בקבוצות שאושרו</li></ul></div>
+<div class="chap c-n c-last"><div class="chap-text"><span class="n">בוואטסאפ</span><div class="who"><span class="w w-n"><i></i>נעם</span><span class="w w-y"><i></i>אתם</span></div><p>בסוף כל יום מגיע דוח קצר: מה פורסם, מה למדנו ומה הצעדים הבאים. נעם מתחיל לבצע אותם, ופוסט חדש עולה רק באישורכם.</p><ol class="anno-list" id="annolist5"><li data-n="1"><b>מספרים</b> כמה ראו את הפוסטים, כמה הגיבו וכמה ביקשו הצעה.</li><li data-n="2"><b>מסקנות</b> מה עבד ומה פחות, לפי התגובות בכל קבוצה.</li><li data-n="3"><b>צעדים להמשך</b> מה נעם עושה עכשיו, ובצ'אט רואים אותו מתחיל.</li></ol></div><div class="chap-visual"><div class="mini big wa-live" id="wanext" role="img" aria-label="הדגמה מונפשת: נעם שולח דוח יומי עם מספרים, מסקנות וצעדים להמשך, ואחר כך מתחיל לבצע אותם בשיחה"></div><p class="demo-tag dark">דוגמה להמחשה. המספרים מומצאים ואינם תוצאות של לקוח. צפיות בפוסטים מופיעות רק עם פרופיל מקצועי בפייסבוק.</p></div></div>
+<div class="part part-f"><span class="part-k">פייסבוק</span><span class="part-t">הלקוחות</span><ul class="part-ul"><li>מרחיבים כל שבוע את מאגר הקבוצות שאפשר לפרסם בהן</li><li>מחפשים קבוצות חדשות: של תושבי האזור, וגם קבוצות מקצועיות</li><li>עונים לשאלות של מנהלי הקבוצות, כדי שיקבלו את העסק</li></ul></div>
+<div class="chap flip c-f"><div class="chap-text"><span class="n">בפייסבוק</span><div class="who"><span class="w w-n"><i></i>נעם</span><span class="w w-f"><i></i>פייסבוק</span></div><p>לא כל קבוצה מתאימה לעסק שלכם. נעם בודק כל אחת לפי תחום ואזור, ומפרסם רק איפה שיש מי שיכול להזמין אתכם.</p><ol class="anno-list" id="annolist2"><li data-n="1"><b>הקבוצה בתחום שלכם?</b> נעם קורא את האודות ובודק שהנושא מתאים לעסק.</li><li data-n="2"><b>היא באזור שלכם?</b> הוא בודק שהחברים נמצאים איפה שהלקוחות שלכם.</li><li data-n="3"><b>מבקשים להצטרף.</b> נעם עונה על שאלות המנהלים לפי כרטיס העסק.</li></ol></div><div class="chap-visual"><div class="mini big wa-live" id="wafb" role="img" aria-label="הדגמה מונפשת: נעם מוצא קבוצות ושולח קישור לקבוצה הראשונה. בפייסבוק הוא עונה על שאלות ההצטרפות, והבקשה נשלחת"></div></div></div>
+  </div>
+</section>
+
+<!-- 3b. THE NUMBERS -->
+<section class="nums2" id="numbers">
+  <div class="wrap">
+    <span class="kicker">נעם במספרים</span>
+    <h2>מה נעם עושה בשבילכם <em>בכל חודש</em></h2>
+    <p class="lead">בקבוצות של האזור יושבים הרבה אנשים שמחפשים בעלי מקצוע. נעם כותב ומפרסם בשבילכם, ואתם מאשרים כל פוסט.</p>
+    <div class="n4">
+      <div class="n4c">
+        <b class="big">עד <span class="cu" data-to="100" data-dec="0">100</span></b>
+        <strong>פוסטים בחודש, וכל אחד כתוב לקבוצה שלו</strong>
+        <small>בתוכנית מלא, כל פוסט בניסוח אחר לפי הקבוצה</small>
+      </div>
+      <div class="n4c">
+        <b class="big">כ-<span class="cu" data-to="17" data-dec="0">17</span></b>
+        <strong>שעות בחודש שחוזרות לכם</strong>
+        <small>במקום לחפש קבוצות ולכתוב כל פוסט: כ-10 דקות לפוסט × 100 פוסטים (הערכה)</small>
+      </div>
+      <div class="n4c">
+        <b class="big">עד <span class="cu" data-to="100" data-dec="0">100</span></b>
+        <strong>קבוצות חדשות בחודש, שנעם מחפש ומצטרף אליהן</strong>
+        <small>25 קבוצות בשבוע × 4 שבועות. כל קבוצה נבדקת לפי התחום והאזור שלה, והצטרפות לקבוצה חדשה נעשית באישורכם</small>
+      </div>
+      <div class="n4c">
+        <b class="big">עד <span class="cu" data-to="1" data-dec="0">1</span> מיליון</b>
+        <strong>חברים בקבוצות שבהן הפוסטים יכולים להופיע, בחודש</strong>
+        <small>25 קבוצות חדשות בשבוע × 4 שבועות × 10,000 חברים בקבוצה (פוטנציאל חשיפה, לא מספר צפיות)</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3c. COMPARISON -->
+<section class="compare" id="compare">
+  <div class="wrap">
+    <span class="kicker">למה נעם</span>
+    <h2>נעם, פרסום ממומן או פרסום לבד: <em>מה כל דרך דורשת ממכם</em></h2>
+    <p class="lead">לכל דרך יש יתרון וחיסרון. הנה ההשוואה, בלי לייפות.</p>
+    <div class="cmp-tabs" role="tablist" aria-label="בחירת השוואה"><button type="button" class="on" data-s="1" role="tab" aria-selected="true">מול פרסום ממומן</button><button type="button" data-s="2" role="tab" aria-selected="false">מול פרסום לבד</button></div>
+    <div class="cmp show-1" id="cmp" role="table" aria-label="השוואה בין נעם לדרכים אחרות">
+      <div class="cmp-row cmp-head" role="row"><div role="columnheader"></div><div role="columnheader">פרסום ממומן</div><div role="columnheader">פרסום לבד</div><div class="us" role="columnheader">נעם</div></div>
+      <div class="cmp-row" role="row"><div class="lab" role="rowheader">כמה משלמים</div><div data-l="פרסום ממומן">על כל קליק, גם כשלא מתקשרים</div><div data-l="פרסום לבד">בלי כסף, הרבה שעות</div><div class="us" data-l="נעם">מחיר חודשי קבוע, מ-99 ש״ח + מע״מ</div></div>
+      <div class="cmp-row" role="row"><div class="lab" role="rowheader">כמה זה דורש מכם</div><div data-l="פרסום ממומן">לבנות קמפיין ולנהל אותו</div><div data-l="פרסום לבד">לחפש קבוצות ולכתוב כל פוסט</div><div class="us" data-l="נעם">הודעה אחת, ו״כן״ לכל פוסט</div></div>
+      <div class="cmp-row" role="row"><div class="lab" role="rowheader">התאמה לכל קבוצה</div><div data-l="פרסום ממומן">מודעה אחת לכל הקהל</div><div data-l="פרסום לבד">אפשר, אם יש לכם זמן</div><div class="us" data-l="נעם">בודק נושא ואזור בכל קבוצה, וכותב לה פוסט משלה</div></div>
+      <div class="cmp-row" role="row"><div class="lab" role="rowheader">שליטה</div><div data-l="פרסום ממומן">מגדירים מראש</div><div data-l="פרסום לבד">מלאה</div><div class="us" data-l="נעם">כל פוסט באישורכם</div></div>
+      <div class="cmp-row" role="row"><div class="lab" role="rowheader">למי מגיעים</div><div data-l="פרסום ממומן">גם למי שלא בקבוצות. זה יתרון אמיתי</div><div data-l="פרסום לבד">לקבוצות שאתם חברים בהן</div><div class="us" data-l="נעם">לקבוצות באזור ובתחום שלכם, אחרי בדיקה</div></div>
+    </div>
+    <div class="after-cta"><a class="btn btn-primary js-wa" href="#contact" data-cta="compare_whatsapp">דברו איתנו בוואטסאפ</a></div>
+  </div>
+</section>
+
+<!-- 6. PRICE -->
+<section id="price">
+  <div class="wrap">
+    <span class="kicker">מחירים</span>
+    <h2>בוחרים קצב, <em>בלי התחייבות לתקופה</em></h2>
+    <p class="lead"><b>4 ימי ניסיון חינם</b> בכל תוכנית. בכולן אותו נעם: פוסט נפרד לכל קבוצה, אישור לפני כל פוסט ודוח כל ערב. ההבדל: כמה פוסטים עולים, והאם נעם גם מרחיב את הקבוצות ומשפר לפי התוצאות.</p>
+    <div class="plans">
+      <div class="plan2 starter">
+        <span class="badge soft">להתחלה</span>
+        <h3>התחלה</h3>
+        <p class="for">הפרסום עצמו, בשליטה שלכם</p>
+        <div class="amount">₪99 <small>לחודש + מע״מ</small></div>
+        <ul>
+          <li>40 פוסטים חדשים בכל חודש</li>
+          <li>כתיבה בבינה מלאכותית: פוסט אחר ומותאם לכל קבוצה</li>
+          <li>התאמת קבוצות אוטומטית לפי התחום והאזור שלכם</li>
+          <li>בכל פוסט קישור לוואטסאפ, לתיק עבודות באינסטגרם ולאתר</li>
+          <li>שום פוסט לא עולה בלי ה״כן״ שלכם</li>
+          <li>דוח כל ערב על מה שעלה ומי הגיב</li>
+        </ul>
+        <p class="trial">4 ימי ניסיון חינם</p>
+        <a class="btn btn-ghost btn-block js-wa" href="#contact" data-cta="price_start_whatsapp">דברו איתנו בוואטסאפ</a>
+      </div>
+      <div class="plan2 best">
+        <span class="badge">הקצב המלא</span>
+        <h3>מלא</h3>
+        <p class="for">פרסום, הרחבת קבוצות ושיפור לפי התוצאות</p>
+        <div class="amount">₪350 <small>לחודש + מע״מ</small></div>
+        <ul>
+          <li><b>כל מה שבתוכנית התחלה</b></li>
+          <li>100 פוסטים חדשים בכל חודש, פי שניים וחצי</li>
+          <li>חיפוש אוטומטי של 100 קבוצות חדשות בכל חודש</li>
+          <li>הצטרפות ומענה אוטומטי לשאלות מנהלי הקבוצות</li>
+          <li>זיהוי פניות של לקוחות בתגובות, והתראה בוואטסאפ</li>
+          <li>למידה ושיפור עצמי: ה-AI לומד מה עובד אצלכם ומשפר את עצמו מפוסט לפוסט</li>
+        </ul>
+        <p class="trial">4 ימי ניסיון חינם</p>
+        <a class="btn btn-primary btn-block js-wa" href="#contact" data-cta="price_full_whatsapp">דברו איתנו בוואטסאפ</a>
+      </div>
+      <div class="plan2 biz">
+        <span class="badge soft">בהתאמה אישית</span>
+        <h3>חברות ועסקים</h3>
+        <p class="for">לרשתות ולעסקים עם כמה סניפים</p>
+        <div class="amount amount-text">המחיר נקבע בשיחה</div>
+        <ul>
+          <li><b>כל מה שבתוכנית מלא</b></li>
+          <li>כרטיס עסק ופרופיל נפרד לכל סניף</li>
+          <li>קצב והיקף שנבנים סביבכם</li>
+          <li>הקמה וליווי אישיים צמודים</li>
+        </ul>
+        <a class="btn btn-ghost btn-block js-wa" href="#contact" data-cta="price_business_whatsapp">דברו עם נציג בוואטסאפ</a>
+      </div>
+    </div>
+    <p class="fine-print">אחרי 4 ימי הניסיון החינם אין התחייבות לתקופה, ואפשר לבטל בכל עת. חשבון פייסבוק אחד משרת עסק אחד. מחברים אותו פעם אחת, בהתחלה, בליווי אישי.</p>
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <span class="kicker">שאלות נפוצות</span>
+    <h2>מה שבעלי עסקים שואלים <em>לפני שמתחילים</em></h2>
+    <div class="faq-list">
+      <details><summary>האם זה מסכן את הפרופיל שלי בפייסבוק?</summary><p>יש סיכון, ואי אפשר לבטל אותו לגמרי. הפרסום יוצא מהפרופיל שלכם, ופייסבוק היא שמחליטה מה מותר. נעם מפרסם עד התקרה היומית של התוכנית, פוסט אחר בכל קבוצה, ורק אחרי אישורכם. כל מה שקורה מופיע בדוח הערב.</p></details>
+      <details><summary>זה לא נראה כמו ספאם?</summary><p>ספאם הוא אותה פרסומת בכל מקום. נעם כותב לכל קבוצה פוסט אחר, לפי הנושא והאזור שלה, ואתם רואים אותו לפני הפרסום.</p></details>
+      <details><summary>אני לא טכני. זה מסובך?</summary><p>לא. הכול בוואטסאפ, בעברית, בלי אפליקציה ובלי לוח בקרה. מספרים על העסק בהודעה קולית או בכתב ומקבלים כרטיס עסק לבדיקה. את החיבור לפייסבוק עושים פעם אחת, בליווי אישי. אחר כך רק מאשרים.</p></details>
+      <details><summary>כמה זה עולה, ומה קורה אחרי הניסיון?</summary><p>יש שלוש תוכניות. התחלה: 99 ש״ח לחודש + מע״מ, 40 פוסטים חדשים בחודש. מלא: 350 ש״ח לחודש + מע״מ, 100 פוסטים חדשים בחודש. לחברות ועסקים המחיר נקבע בשיחה. ארבעת הימים הראשונים חינם, ואחריהם אין התחייבות לתקופה. אין תשלום נפרד לכל פוסט או קבוצה.</p></details>
+      <details><summary>הפוסטים עולים מהפרופיל שלי?</summary><p>כן. הם עולים מהפרופיל שלכם, בשמכם, ולא מחשבון של Collabo. מחברים אותו פעם אחת, בליווי אישי.</p></details>
+      <details><summary>מה אם פוסט לא מוצא חן בעיניי?</summary><p>כותבים לנעם מה לשנות, למשל ״קצר מדי״ או ״תוריד את הכתובת״. הוא כותב מחדש ומראה שוב. פוסט לא עולה עד שאמרתם ״כן״.</p></details>
+      <details><summary>מי עונה ללקוחות שמגיבים?</summary><p>תגובות ופניות של לקוחות מגיעות אליכם בדוח הערב. אתם רואים מי פנה וממשיכים איתו. נעם לא עונה בשמכם בלי שביקשתם.</p></details>
+      <details><summary>אפשר לבטל או לעצור?</summary><p>אפשר לבטל בכל עת, בלי התחייבות לתקופה. מה שכבר עלה נשאר בקבוצות. ואם אתם לא מאשרים פוסט, הוא לא עולה.</p></details>
+      <details><summary>מה אני מקבל מנעם בכל יום?</summary><p>דוח וואטסאפ כל ערב: מה פורסם, מה ממתין לאישורכם, תגובות ופניות של לקוחות, ומה נעם למד לבחירת הקבוצות הבאות. צפיות מופיעות רק אם יש לכם פרופיל מקצועי חינמי בפייסבוק.</p></details>
+      <details><summary>איך נעם בוחר קבוצות?</summary><p>לפי תחום העסק והאזור. הוא בודק את הנושא של כל קבוצה ואת מיקום החברים. בקבוצה הראשונה הוא פותח את הדף, קורא את ״אודות״, מבקש להצטרף ועונה לשאלות מנהלי הקבוצות לפי כרטיס העסק.</p></details>
+      <details><summary>מה אם נעם טעה בפרטי העסק?</summary><p>אחרי ההודעה הקולית אתם מקבלים כרטיס עסק עם הפרטים. מתקנים אותו לפני הפוסט הראשון. כל פוסט וכל תשובה לאדמינים נכתבים ממנו.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FINAL CTA + FORM -->
+<section class="final" id="contact">
+  <div class="wrap final-grid">
+    <div>
+      <h2>בואו נבדוק <em>אם זה מתאים לעסק שלכם</em></h2>
+      <p class="lead lead-m">שם, טלפון ותחום עסק, ונחזור אליכם לשיחה קצרה. בלי התחייבות.</p>
+      <p class="lead">השאירו שם, טלפון ותחום עסק. בשיחה קצרה נבדוק יחד אם נעם מתאים לכם, ואם כן, נקבע מתי מתחילים ומחברים את הפרופיל. בלי התחייבות.</p>
+    </div>
+    <div class="form" id="formBox">
+      <form id="contactForm" novalidate>
+        <h3>השאירו פרטים לשיחה קצרה</h3>
+        <div class="field">
+          <label for="fullName">שם</label>
+          <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="שם מלא" required>
+          <div class="err">איך לקרוא לכם?</div>
+        </div>
+        <div class="field">
+          <label for="phone">טלפון</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" placeholder="050-0000000" required>
+          <div class="err">כתבו מספר טלפון עם לפחות 9 ספרות</div>
+        </div>
+        <div class="field">
+          <label for="business">מה העסק שלכם?</label>
+          <input id="business" name="business" type="text" autocomplete="organization" placeholder="למשל: מספרה, שיפוצים, קוסמטיקה" required>
+          <div class="err">ספרו לנו במילה או שתיים מה העסק</div>
+        </div>
+        <div class="field">
+          <label for="location">אזור פעילות <small>(לא חובה)</small></label>
+          <input id="location" name="location" type="text" autocomplete="address-level2" placeholder="למשל: גבעתיים ורמת גן">
+        </div>
+        <div class="field agree" id="agreeBox"><label class="consent"><input type="checkbox" id="agree" name="agree" required aria-describedby="agreeErr"><span>קראתי ואני מסכים/ה ל<a href="/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ול<a href="/terms.html" target="_blank" rel="noopener">תנאי השימוש</a>.</span></label><div class="err" id="agreeErr">כדי להמשיך צריך לאשר את התנאים</div></div>
+        <button type="submit" class="btn btn-primary btn-block" >שלחו, ונחזור אליכם</button>
+        <div class="fail" id="formFail" role="alert">לא הצלחנו לשלוח. נסו שוב בעוד רגע.</div>
+        <p class="micro">4 ימי ניסיון חינם, ביטול בכל עת. הפרטים משמשים רק לחזרה אליכם.</p>
+      </form>
+      <div class="ok" id="formOk" role="status" tabindex="-1">
+        <h3>תודה, קיבלנו.</h3>
+        <p>נחזור אליכם לשיחה קצרה. בסופה תדעו אם נעם מתאים ומתי מתחילים.</p>
+        <p><a id="leadWaLink" href="#" target="_blank" rel="noopener">לא נפתח וואטסאפ? לחצו כאן לשליחה</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="fcol brandcol">
+      <a href="#top" class="brand" aria-label="Collabo AI, חזרה לראש הדף"><img src="logo-tight.svg" alt="" width="56" height="56"><span class="brand-name">Collabo<em>AI</em></span></a>
+      <p>Collabo AI בונה סוכני AI לעסקים קטנים. נעם הוא סוכן הפרסום: שולחים הודעה, מאשרים, והוא מפרסם בקבוצות פייסבוק.</p>
+    </div>
+    <div class="fcol">
+      <b>ניווט</b>
+      <a href="#how">איך זה עובד</a>
+      <a href="#compare">למה נעם</a>
+      <a href="#price">מחירים</a>
+      <a href="#faq">שאלות נפוצות</a>
+    </div>
+    <div class="fcol">
+      <b>מידע</b>
+      <a href="/privacy.html">מדיניות פרטיות</a>
+      <a href="/terms.html">תנאי שימוש</a>
+      <a href="/accessibility.html">הצהרת נגישות</a>
+      <button type="button" class="cookie-settings">הגדרות עוגיות</button>
+    </div>
+    <div class="fcol">
+      <b>דברו איתנו</b>
+      <a class="btn btn-primary btn-sm js-wa" href="#contact" data-cta="foot_whatsapp">דברו איתנו בוואטסאפ</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>© 2026 Collabo AI. כל הזכויות שמורות.</span>
+    <span>פייסבוק ווואטסאפ הם סימנים מסחריים של בעליהם, ו-Collabo אינה קשורה אליהם. הפרסום נעשה מהחשבון שלכם, באישורכם.</span>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn btn-primary js-wa" href="#contact" data-cta="sticky_whatsapp">דברו איתנו בוואטסאפ</a>
+</div>
+
+<script>
+/* ===== CONFIG (owner fills) ===== */
+/* Real scrollable chat boxes: new messages scroll in smoothly, the user can always scroll back up,
+   and auto-follow resumes only when the user is back near the bottom. */
+/* the sender's side of the chat: text appears in the input box and the button is pressed, or the mic is held while recording */
+/* the posts shown in the demos: written like a person, with a soft call to action and three ways to reach Alon */
+window.__postBody=function(which,v){
+  function M(n,t,x,c){ return '<mark class="tg'+(c||'')+'" data-n="'+n+'" data-t="'+t+'">'+x+'</mark>'; }
+  var LINKS='<div class="plk"><div>להצעת מחיר בוואטסאפ: <u>wa.me/972501234567</u></div><div>תיק עבודות באינסטגרם: <u>instagram.com/alon.shiputzim</u></div><div>על העסק ועוד פרויקטים: <u>alon-shiputzim.co.il</u></div></div>';
+  if(which==='g') return '<p>'+M(1,'פותח בהיכרות, כמו אדם ולא כמו פרסומת','שלום שכנים, אני אלון, קבלן שיפוצים מכאן, מגבעתיים.')+'</p>'+
+    '<p>'+M(3,'מה מבדיל אותו: עובדים בעצמם ומשאירים נקי','את המטבח בתמונה סיימנו השבוע, אחרי שלושה שבועות עבודה. אני ובני דן עובדים בעצמנו בכל בית, בלי קבלני משנה, ובסוף כל יום משאירים אותו נקי, כאילו לא היינו שם.')+'</p>'+
+    '<p>'+M(4,'הצעה ברורה, בלי לחץ','אם אתם חושבים על שיפוץ במטבח או באמבטיה, אשמח לבוא, להסתכל ולתת הצעת מחיר בכתב. בלי התחייבות.')+'</p>'+
+    M(5,'לכל קישור יש סיבה: וואטסאפ להצעת מחיר, אינסטגרם לתיק עבודות',LINKS,' blk');
+  return '<p>'+M(1,'פותח בהיכרות, ומזכיר שהוא עובד גם באזור','שלום לכולם, אני אלון, קבלן שיפוצים מגבעתיים, ועובד גם ברמת גן.')+'</p>'+
+    '<p>'+M(3,'מה מבדיל אותו: בלי הפתעות, ובית נקי','את האמבטיה בתמונה סיימנו לפני כמה ימים. אני ובני דן עובדים בעצמנו, בלי קבלני משנה ובלי הפתעות במחיר, ובסוף כל יום משאירים את הבית נקי.')+'</p>'+
+    '<p>'+M(4,'הצעה ברורה, בלי לחץ','אם אתם ברמת גן ומתכננים שיפוץ באמבטיה או במטבח, אשמח לבוא, להסתכל ולתת הצעת מחיר בכתב'+(v?'<span class="newtxt" data-t="השינוי שביקשת: הצעת המחיר בלי עלות">, בלי עלות</span>':'')+'.')+'</p>'+
+    M(5,'לכל קישור יש סיבה: וואטסאפ להצעת מחיר, אינסטגרם לתיק עבודות',LINKS,' blk');
+};
+window.__wa={
+  type:async function(root,text,sleep,t){
+    var sp=root.querySelector('.wa-foot span'), ic=root.querySelector('.wa-foot i'); if(!sp||!ic) return;
+    try{
+      sp.classList.add('typed');
+      for(var k=1;k<=text.length;k++){ sp.textContent=text.slice(0,k); await sleep(30,t); }
+      await sleep(180,t); ic.classList.add('send'); await sleep(150,t);
+    } finally { sp.classList.remove('typed'); sp.textContent='הודעה'; ic.classList.remove('send'); }
+  },
+  rec:async function(root,ms,sleep,t){
+    var sp=root.querySelector('.wa-foot span'), ic=root.querySelector('.wa-foot i'); if(!sp||!ic) return;
+    try{
+      sp.classList.add('rec'); ic.classList.add('rec'); var n=0;
+      var step=Math.max(300,ms/6);
+      for(var el=0;el<ms;el+=step){ sp.textContent='מקליט '+Math.floor(el/1000+1)+':0'+(Math.floor(el/700)%10); await sleep(step,t); }
+    } finally { sp.classList.remove('rec'); ic.classList.remove('rec'); sp.textContent='הודעה'; }
+  }
+};
+window.__chatFollow = function (box, slide) {
+  slide = slide || box.firstElementChild;
+  var stick = true, userT = 0, lastH = slide.offsetHeight;
+  /* a user scroll takes over at once; auto-follow resumes when they come back near the bottom */
+  ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown'].forEach(function (t) {
+    box.addEventListener(t, function () { userT = Date.now(); stick = false; }, { passive: true });
+  });
+  box.addEventListener('scroll', function () {
+    if (Date.now() - userT < 1500) stick = box.scrollHeight - box.scrollTop - box.clientHeight < 70;
+  }, { passive: true });
+  function pads() { var c = getComputedStyle(box); return parseFloat(c.paddingTop) + parseFloat(c.paddingBottom); }
+  function curOffset() { var t = getComputedStyle(slide).transform; return t && t !== 'none' ? new DOMMatrix(t).m42 : 0; }
+  /* FLIP: the new content is laid out at its final place and the scroll position jumps there,
+     then the whole stack glides from where it was to where it is, as one eased transform (GPU, no layout per frame). */
+  function settle() {
+    var h = slide.offsetHeight; lastH = h;
+    if (!stick) return;
+    var before = box.scrollTop;
+    box.scrollTop = Math.max(0, h + pads() - box.clientHeight);
+    /* glide only by the distance the view really moved; while the box is not full yet the new message just appears */
+    var start = curOffset() + (box.scrollTop - before);
+    if (Math.abs(start) < 0.5) { slide.style.transform = ''; return; }
+    slide.style.transition = 'none';
+    slide.style.transform = 'translateY(' + start + 'px)';
+    void slide.offsetHeight;
+    slide.style.transition = 'transform ' + Math.round(650 + Math.min(Math.abs(start), 700) * 1.6) + 'ms cubic-bezier(.33,0,.2,1)';
+    slide.style.transform = 'translateY(0)';
+  }
+  var F = {
+    typH: 0,
+    add: function (parent, el) {
+      el.style.animation = 'none'; el.style.opacity = '0';
+      parent.appendChild(el);
+      void el.offsetHeight;
+      el.style.transition = 'opacity .6s ease'; el.style.opacity = '1';
+      setTimeout(function () { el.style.transition = ''; el.style.opacity = ''; }, 660);
+      settle();
+    },
+    down: function () { settle(); },
+    reset: function () { stick = true; slide.style.transition = 'none'; slide.style.transform = ''; lastH = slide.offsetHeight; box.scrollTop = 0; }
+  };
+  return F;
+};
+// Speed of all animated demos: 1 = original, 1.6 = faster, 2 = very fast.
+window.DEMO_SPEED = 1;
+// WhatsApp business number in international format, digits only, e.g. "972501234567".
+// Empty = WhatsApp buttons stay hidden (nothing fake is shown).
+var WA_NUMBER = "972524727412";
+var WA_TEXT = "היי, אשמח לשמוע על נעם";
+// Optional ad tracking. Nothing fires unless gtag / fbq / dataLayer exist on the page.
+// Leads are sent to this WhatsApp number (also saved to the Google Form as a backup).
+var LEAD_WA = "972524727412";
+var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScVJM-0WcAJvPClZCNxCLhl_hgRv5Qha3UZPE8-VGChYqXynw/formResponse";
+
+/* ===== tracking stub ===== */
+window.dataLayer = window.dataLayer || [];
+function track(name, params) {
+  params = params || {};
+  try { window.dataLayer.push(Object.assign({ event: name }, params)); } catch (e) {}
+  try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) {}
+  try { if (typeof window.fbq === 'function') {
+    if (name === 'generate_lead') window.fbq('track', 'Lead');
+    if (name === 'whatsapp_click') window.fbq('track', 'Contact');
+  } } catch (e) {}
+  try { if (window.ttq && typeof window.ttq.track === 'function') {
+    if (name === 'generate_lead') window.ttq.track('SubmitForm');
+    if (name === 'whatsapp_click') window.ttq.track('Contact');
+  } } catch (e) {}
+}
+
+/* ===== WhatsApp buttons ===== */
+(function () {
+  var num = String(WA_NUMBER || '').replace(/\D/g, '');
+  if (!num) return;
+  var href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(WA_TEXT);
+  document.querySelectorAll('.js-wa').forEach(function (el) {
+    el.hidden = false;
+    if (el.tagName === 'A') { el.href = href; el.target = '_blank'; el.rel = 'noopener'; }
+  });
+})();
+
+/* ===== CTA click tracking ===== */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('[data-cta]');
+  if (!a) return;
+  var id = a.getAttribute('data-cta');
+  track(/whatsapp/.test(id) ? 'whatsapp_click' : 'cta_click', { cta: id });
+});
+
+/* ===== sticky bar: measure height, hide when the form is on screen ===== */
+(function () {
+  var bar = document.getElementById('bar');
+  function size() {
+    var show = getComputedStyle(bar).display !== 'none';
+    document.body.style.setProperty('--bar-h', show ? bar.offsetHeight + 'px' : '0px');
+  }
+  size(); window.addEventListener('resize', size);
+  if ('IntersectionObserver' in window) {
+    /* the bar duplicates the header button, so it stays hidden while the hero headline or the form is on screen */
+    var seen = { hero: false, form: false };
+    function upd() { bar.classList.toggle('off', seen.hero || seen.form); }
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { seen[e.target.id === 'contact' ? 'form' : 'hero'] = e.isIntersecting; });
+      upd();
+    }, { threshold: 0.25 });
+    io.observe(document.getElementById('contact'));
+    var hb = document.querySelector('.hero h1');
+    if (hb) io.observe(hb);
+  }
+})();
+
+/* ===== lead form -> Google Form (same form and field ids as the old page) ===== */
+(function () {
+  var form = document.getElementById('contactForm');
+  var box = document.getElementById('formBox');
+  var fail = document.getElementById('formFail');
+  function group(id) { return document.getElementById(id).closest('.field'); }
+  function check(id, test) {
+    var v = document.getElementById(id).value.trim();
+    var ok = test(v);
+    group(id).classList.toggle('bad', !ok);
+    return ok;
+  }
+  document.getElementById('agree').addEventListener('change', function () { document.getElementById('agreeBox').classList.remove('bad'); });
+  ['fullName', 'phone', 'business'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () { group(id).classList.remove('bad'); });
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    fail.style.display = 'none';
+    var okName = check('fullName', function (v) { return v.length >= 2; });
+    var okPhone = check('phone', function (v) { return v.replace(/\D/g, '').length >= 9; });
+    var okBiz = check('business', function (v) { return v.length >= 2; });
+    var okAgree = document.getElementById('agree').checked;
+    document.getElementById('agreeBox').classList.toggle('bad', !okAgree);
+    if (!(okName && okPhone && okBiz && okAgree)) {
+      var first = form.querySelector('.field.bad input'); if (first) first.focus();
+      return;
+    }
+    var btn = form.querySelector('button[type=submit]');
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'שולח...';
+    var leadText = 'פנייה חדשה מהאתר' +
+      '\nשם: ' + document.getElementById('fullName').value.trim() +
+      '\nטלפון: ' + document.getElementById('phone').value.trim() +
+      '\nעסק: ' + document.getElementById('business').value.trim() +
+      '\nאזור: ' + document.getElementById('location').value.trim() +
+      '\nאישור מדיניות פרטיות ותנאי שימוש: כן';
+    var leadLink = 'https://wa.me/' + LEAD_WA + '?text=' + encodeURIComponent(leadText);
+    var okLink = document.getElementById('leadWaLink'); if (okLink) okLink.href = leadLink;
+    window.open(leadLink, '_blank');
+    var fd = new FormData();
+    fd.append('entry.50234945', document.getElementById('fullName').value.trim());
+    fd.append('entry.1686824264', document.getElementById('phone').value.trim());
+    fd.append('entry.596595248', document.getElementById('business').value.trim());
+    fd.append('entry.1222583304', document.getElementById('location').value.trim());
+    fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: fd }).then(function () {
+      track('generate_lead', { cta: 'form_submit' });
+      box.classList.add('sent');
+      var ok = document.getElementById('formOk'); ok.focus();
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = label;
+      fail.style.display = 'block';
+    });
+  });
+})();
+
+/* ===== chat demo ===== */
+(function () {
+  var chat = document.getElementById('chat');
+  var wrap = document.createElement('div'); wrap.className = 'waslide'; chat.appendChild(wrap);
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms / (window.DEMO_SPEED || 1)); }); };
+  var SCRIPT = [
+    { from:'me', photo:true, text:'סיימתי מטבח בגבעתיים', t:'09:12' },
+    { from:'agent', text:'קיבלתי. בדקתי 38 קבוצות בפייסבוק, ו-3 מתאימות לעבודה שלך ולאזור שלך.', t:'09:14' },
+    { from:'agent', card:true, text:'כתבתי לכל קבוצה פוסט אחר. זה הפוסט לתושבי גבעתיים:', t:'09:15' },
+    { from:'agent', text:'עוד שניים מחכים: למעצבי פנים ולבעלי עסקים. לפרסם את שלושתם?\nכתוב ״כן״, ״לא״, או מה לשנות.', t:'09:15' },
+    { from:'me', text:'כן', t:'09:18' },
+    { from:'agent', text:'פורסם בקבוצה הראשונה, תושבי גבעתיים. ממשיך לשתי הקבוצות האחרות.', t:'09:19' },
+    { from:'agent', text:'עלו כל שלושת הפוסטים. אחפש עוד קבוצות מתאימות, ואשלח לך כל פוסט חדש לאישור לפני שהוא עולה.', t:'09:52' },
+    { from:'agent', text:'הגיעה פנייה ראשונה בהודעה פרטית, מהפוסט בגבעתיים:\n״היי אלון, כמה עולה שיפוץ מטבח?״', t:'11:30' }
+  ];
+  function bubble(m) {
+    var d = document.createElement('div');
+    d.className = 'msg ' + m.from + (m.photo ? ' photo' : '');
+    if (m.photo) { var ph = document.createElement('div'); ph.className = 'ph'; ph.innerHTML = '<img src="photos/k1.jpg" alt="">'; d.appendChild(ph); }
+    if (m.card) {
+      d.className += ' imgb';
+      var im = document.createElement('div'); im.className = 'imgmsg';
+      im.innerHTML = '<div class="thumb"><div class="fbpost pimg"><div class="h"><i class="pav"><svg viewBox="0 0 40 40"><use href="#av-alon"/></svg></i>' +
+        '<div class="hn"><b>אלון לוי</b><small>תושבי גבעתיים · עכשיו · <svg class="fi g" viewBox="0 0 24 24"><use href="#i-globe"/></svg></small></div>' +
+        '<svg class="fi dots" viewBox="0 0 24 24"><use href="#i-dots"/></svg></div>' +
+        '<div class="body">'+window.__postBody('g')+'</div>' +
+        '<div class="pphoto"><img src="photos/k1.jpg" alt=""></div>' +
+        '<div class="fbact"><span><svg class="fi" viewBox="0 0 24 24"><use href="#i-like"/></svg>לייק</span><span><svg class="fi" viewBox="0 0 24 24"><use href="#i-comment"/></svg>תגובה</span><span><svg class="fi" viewBox="0 0 24 24"><use href="#i-share"/></svg>שיתוף</span></div></div></div>';
+      d.appendChild(im);
+    }
+    d.insertAdjacentHTML('beforeend', m.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*([^*\n]+)\*/g,'<b>$1</b>'));
+    var t = document.createElement('span'); t.className = 't'; t.textContent = m.t; d.appendChild(t);
+    return d;
+  }
+  var F0 = window.__chatFollow(chat, wrap);
+  function bottom() { chat.scrollTop = chat.scrollHeight; }
+  async function play() {
+    if (reduced) { SCRIPT.forEach(function (m) { wrap.appendChild(bubble(m)); }); bottom(); return; }
+    for (;;) {
+      wrap.textContent = ''; F0.reset();
+      for (var i = 0; i < SCRIPT.length; i++) {
+        var m = SCRIPT[i];
+        await sleep(m.from === 'me' ? 1300 : 600);
+        if (m.from === 'agent') {
+          var ty = document.createElement('div'); ty.className = 'typing'; ty.innerHTML = '<i></i><i></i><i></i>';
+          F0.add(wrap, ty);
+          await sleep(Math.min(1800, 500 + m.text.length * 9));
+          F0.typH = ty.offsetHeight; ty.remove();
+        }
+        F0.add(wrap, bubble(m));
+      }
+      await sleep(6000);
+    }
+  }
+  play();
+})();
+</script>
+
+<script>
+/* WhatsApp: Noam recommends widening the list of groups and waits for a yes. Then he sends a link to the join form he already submitted */
+(function(){
+  var root=document.getElementById('wafb'); if(!root) return;
+  var list=document.getElementById('annolist2');
+  var clock=10*60+5;
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function fmt(t){return esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>')}
+  function stamp(out){
+    var h=Math.floor(clock/60), m=clock%60; clock+=1;
+    var tm=('0'+h).slice(-2)+':'+('0'+m).slice(-2);
+    return '<span class="t">'+tm+(out?'<svg class="tk" viewBox="0 0 16 10"><path d="M1 5.2 L4.2 8.4 L10.6 1.4 M6 8 L6.8 8.8 L13.6 1.4" fill="none" stroke="#53bdeb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':'')+'</span>';
+  }
+  if(!document.getElementById('art-tools')) document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true">'+
+    '<symbol id="art-tools" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f3e3c4"/><path d="M14 46 L36 24 L42 30 L20 52 Z" fill="#b58657"/><circle cx="42" cy="22" r="10" fill="#8b8f96"/><rect x="40" y="10" width="6" height="12" fill="#f3e3c4"/><rect x="36" y="44" width="16" height="6" rx="2" fill="#5a6470"/></symbol>'+
+    '<symbol id="art-biz" viewBox="0 0 64 64"><rect width="64" height="64" fill="#e7efe4"/><path d="M12 28 L16 14 H48 L52 28 Z" fill="#2f8f5b"/><rect x="14" y="28" width="36" height="24" fill="#fff" stroke="#2f8f5b" stroke-width="2"/><rect x="27" y="36" width="10" height="16" fill="#2f8f5b"/><rect x="18" y="34" width="6" height="8" fill="#cfe6d6"/><rect x="40" y="34" width="6" height="8" fill="#cfe6d6"/></symbol>'+
+    '<symbol id="art-north" viewBox="0 0 64 64"><rect width="64" height="64" fill="#cfe6f4"/><path d="M0 46 L18 24 L30 38 L42 18 L64 46 Z" fill="#7aa0b8"/><rect y="46" width="64" height="18" fill="#4f93c4"/><path d="M0 52 q8-5 16 0 t16 0 t16 0 t16 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/></symbol></svg>');
+  var NAMES=['תושבי גבעתיים','תושבי רמת גן','בעלי עסקים ברמת גן','מעצבי פנים ואדריכלים','שיפוצים ובנייה בגוש דן'];
+  var OPEN=2;
+  var G1={n:NAMES[OPEN],art:'biz',sub:'ציבורית · 9 אלף חברים',
+    qs:[{q:'באיזה תחום אתם עוסקים?',t:'text',a:'קבלן שיפוצים, גם למשרדים וחנויות'},
+        {q:'באיזה אזור אתם פועלים?',t:'choice',opts:['גבעתיים','רמת גן','תל אביב'],a:1},
+        {q:'למה אתם רוצים להצטרף?',t:'text',a:'להכיר בעלי עסקים ולהציע שיפוצים'}]};
+  function gimg(g){return '<span class="gimg"><svg viewBox="0 0 64 64"><use href="#art-'+g.art+'"/></svg></span>'}
+  /* the join form as Facebook shows it after it was sent: answers filled in, request sent */
+  function formHTML(){
+    var qa=G1.qs.map(function(x,i){
+      var ans=x.t==='choice'?x.opts[x.a]:x.a;
+      return '<div class="qa" id="wa'+i+'"><small>'+x.q+'</small><b>'+ans+'</b></div>';
+    }).join('');
+    var GL='<svg viewBox="0 0 24 24"><use href="#i-globe"/></svg>';
+    var CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500 L10 17.500 L19 7"/></svg>';
+    var CH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9 L12 15 L18 9"/></svg>';
+    return '<div class="rqp"><div class="rcov"><svg viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice"><use href="#art-'+G1.art+'"/></svg></div>'+
+      '<div class="rhead"><b>'+G1.n+'</b><small>'+GL+'קבוצה '+G1.sub+'</small>'+
+      '<div class="rbtns"><span class="rb1">'+CK+'בקשה נשלחה'+CH+'</span><span class="rb2"><i></i><i></i><i></i></span></div></div>'+
+      '<div class="rtabs"><span class="on">דיון</span><span>אנשים</span><span>אודות</span></div>'+
+      '<div class="rans"><h6>התשובות שלך לשאלות המנהלים</h6>'+qa+'</div></div>';
+  }
+  root.innerHTML='<div class="mini-head"><i><img class="nm" src="photos/noam.jpg" alt=""></i><b>נעם · סוכן הפרסום</b></div><div class="mini-chat walive"><div class="waslide" id="wfs"></div></div><div class="wa-foot"><span>הודעה</span><i></i></div>'+
+    '<div class="viewer" id="vwf"><div class="vbody" id="vbf"></div><div class="fbsheet page under" id="wsh"></div></div>';
+  var sl=root.querySelector('#wfs'), box=root.querySelector('.walive'), vw=root.querySelector('#vwf'), vb=root.querySelector('#vbf'), sheet=root.querySelector('#wsh');
+  var token=0;
+  function sleep(ms,t){return new Promise(function(res,rej){setTimeout(function(){t===token?res():rej()},ms/(window.DEMO_SPEED||1))})}
+  var F=window.__chatFollow(box);
+  sl.removeChild=function(n){ F.typH=(n.classList&&n.classList.contains('typing'))?n.offsetHeight:0; return Element.prototype.removeChild.call(this,n); };
+  function msg(kind,text){var d=document.createElement('div'); d.className='msg '+(kind==='a'?'agent':'me'); d.innerHTML=fmt(text).replace(/\n/g,'<br>')+stamp(kind!=='a'); F.add(sl,d); return d}
+  var CODES=['1503827469215634','ramatgan.neighbors','781236459027318','interiordesign.il','2194680357714826'];
+  function lkmsg(text){
+    var d=document.createElement('div'); d.className='msg agent';
+    d.innerHTML=fmt(text)+'<br>'+NAMES.map(function(n,k){return '<br>'+(k+1)+'. <b>'+esc(n)+'</b><br><span class="wl" data-k="'+k+'">https://www.facebook.com/groups/'+CODES[k]+'/</span>'}).join('')+stamp(false);
+    F.add(sl,d); return d;
+  }
+  function typing(){var ty=document.createElement('div'); ty.className='typing'; ty.innerHTML='<i></i><i></i><i></i>'; F.add(sl,ty); return ty}
+  function lit(n,on){ if(!list) return; var li=list.querySelector('li[data-n="'+n+'"]'); if(li) li.classList[on?'add':'remove']('lit'); }
+  function clearLit(){ if(!list) return; list.querySelectorAll('li.lit').forEach(function(l){l.classList.remove('lit')}); }
+  function closeView(){ vw.classList.remove('on'); sheet.classList.remove('on'); }
+  var T0='בוקר טוב אלון. כדי שיהיו לנו עוד מקומות לפרסם בהם, אני ממליץ להרחיב את מאגר הקבוצות: קבוצות של תושבי האזור, וגם קבוצות מקצועיות. להתחיל לחפש?';
+  var T1='מעולה, מחפש קבוצות שמתאימות לתחום ולאזור שלך.';
+  var T2='חיפשתי, והגשתי בקשת הצטרפות ל-5 קבוצות שמתאימות. בכל אחת עניתי למנהלים לפי כרטיס העסק שלך. לחץ על קבוצה כדי לראות את הטופס ששלחתי:';
+  var T4='כשהמנהלים יאשרו אותי, אכתוב לכל קבוצה פוסט משלה ואשלח לך אותו לאישור.';
+  /* the chat goes on: Noam reports, answers an admin, and recommends the next step before doing it */
+  var MORE=[
+    ['gap',120],
+    ['a','עדכון: שתי קבוצות כבר אישרו אותי, ואני מתחיל לכתוב להן פוסטים:\n\n1. *תושבי גבעתיים*\n2. *בעלי עסקים ברמת גן*'],
+    ['a','אני ממליץ להוסיף למאגר גם קבוצות של השכונות הסמוכות, כי אנשים שם שואלים על שיפוצים כל שבוע. למצוא ולבקש להצטרף?'],
+    ['me','כן, תמשיך'],
+    ['a','מצוין. אחפש לפי ביטויים חדשים, ואעדכן אותך כשיהיו קבוצות חדשות.']
+  ];
+  function moreStatic(){ MORE.forEach(function(m){ if(m[0]==='gap') clock+=m[1]; else msg(m[0],m[1]); }); }
+  function finalState(){
+    clock=10*60+5; sl.innerHTML=''; closeView(); vw.classList.remove('fbapp'); clearLit();
+    msg('a',T0); msg('me','כן, תתחיל'); msg('a',T1); lkmsg(T2); msg('a',T4); moreStatic();
+  }
+  async function once(t){
+    clock=10*60+5; sl.innerHTML=''; F.reset(); closeView(); vw.classList.remove('fbapp'); clearLit();
+    await sleep(800,t); var ty=typing(); await sleep(1800,t); sl.removeChild(ty); msg('a',T0);
+    await sleep(1200,t); await window.__wa.type(root,'כן, תתחיל',sleep,t); msg('me','כן, תתחיל');
+    await sleep(800,t); ty=typing(); await sleep(1000,t); sl.removeChild(ty); msg('a',T1);
+    await sleep(1100,t); ty=typing(); await sleep(1500,t); sl.removeChild(ty);
+    lit(1,true); lit(2,true);
+    var el=lkmsg(T2);
+    await sleep(1800,t); var gl=el.querySelector('.wl[data-k="'+OPEN+'"]'); gl.classList.add('press'); await sleep(700,t); gl.classList.remove('press'); await sleep(200,t);
+    /* the link opens the form that was already submitted */
+    clearLit(); lit(3,true);
+    vb.innerHTML='<div class="fbtop"><span class="bk">‹ וואטסאפ</span><span class="lg">facebook</span></div>';
+    sheet.innerHTML=formHTML(); vw.classList.add('fbapp'); vw.classList.add('on'); sheet.classList.add('on'); await sleep(400,t);
+    await sleep(1700,t);
+    var steps=[[sheet.querySelector('#wa0')],[sheet.querySelector('#wa1')],[sheet.querySelector('#wa2')]];
+    for(var d=0;d<steps.length;d++){
+      steps.forEach(function(x){x[0].classList.remove('hl')});
+      steps[d][0].classList.add('hl');
+      await sleep(1800,t);
+    }
+    steps.forEach(function(x){x[0].classList.remove('hl')}); await sleep(300,t); closeView(); await sleep(450,t); vw.classList.remove('fbapp'); clearLit(); await sleep(500,t);
+    /* back in the chat */
+    ty=typing(); await sleep(1100,t); sl.removeChild(ty); msg('a',T4); await sleep(1200,t);
+    for(var k=0;k<MORE.length;k++){
+      var mm=MORE[k];
+      if(mm[0]==='gap'){ clock+=mm[1]; await sleep(900,t); continue; }
+      if(mm[0]==='me'){ await sleep(700,t); await window.__wa.type(root,mm[1],sleep,t); msg('me',mm[1]); await sleep(900,t); continue; }
+      ty=typing(); await sleep(Math.min(2200,900+mm[1].length*9),t); sl.removeChild(ty); msg('a',mm[1]); await sleep(1100,t);
+    }
+    await sleep(5000,t);
+  }
+  async function loop(t){ try{ while(t===token){ await once(t); if(t===token) root.dispatchEvent(new CustomEvent('demodone')); } }catch(e){} }
+  root.__restart=function(){token++; loop(token);};
+  finalState();
+  if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ token++; loop(token); } else { token++; finalState(); } });
+  },{threshold:.35}).observe(root);
+})();
+</script>
+<script>
+/* WhatsApp intro: one question at a time, only what is missing, until the business card is complete */
+(function(){
+  var root=document.getElementById('wamov'); if(!root) return;
+  var clock=9*60+12;
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function fmt(t){return esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>')}
+  function stamp(out){
+    var h=Math.floor(clock/60), m=clock%60; clock+=1;
+    var tm=('0'+h).slice(-2)+':'+('0'+m).slice(-2);
+    return '<span class="t">'+tm+(out?'<svg class="tk" viewBox="0 0 16 10"><path d="M1 5.2 L4.2 8.4 L10.6 1.4 M6 8 L6.8 8.8 L13.6 1.4" fill="none" stroke="#53bdeb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':'')+'</span>';
+  }
+  /* the business card: opened in the viewer, three parts light up with the list */
+  function card(){
+    var chk='<svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function chips(a){return '<div class="chips">'+a.map(function(x){return '<em>'+x+'</em>'}).join('')+'</div>'}
+    function ic(d){return '<i class="li"><svg viewBox="0 0 24 24"><path d="'+d+'" fill="currentColor"/></svg></i>'}
+    var GRID='M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', PIN='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z', STAR='M12 2l3 6.300 6.900.9-5 4.800 1.200 6.900L12 17.600 5.900 20.900 7.100 14 2.100 9.200 9 8.300z';
+    function row(svg,t){return '<div class="cr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+svg+'</svg><span dir="ltr">'+t+'</span></div>'}
+    var PH_='<path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>', WEB='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3.500 3.500-3.500 14.500 0 18M12 3c3.500 3.500 3.500 14.500 0 18"/>', IG='<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/>';
+    return '<div class="rpt bzc"><div class="rh"><b>אלון שיפוצים</b><small>כרטיס עסק</small></div>'+
+      '<mark class="tg" data-n="1" data-t="מי העסק ומה הוא עושה"><div class="learn"><b>העסק</b><p>קבלן שיפוצים בגבעתיים. עסק משפחתי: אלון ובנו עובדים בעצמם בכל בית.</p>'+chips(['שיפוץ מטבחים','שיפוץ חדרי רחצה'])+'</div></mark>'+
+      '<mark class="tg" data-n="2" data-t="איפה אתם רוצים לקוחות"><div class="learn"><b>אזורי פעילות</b>'+chips(['גבעתיים','רמת גן','גוש דן'])+'</div></mark>'+
+      '<mark class="tg" data-n="3" data-t="מה מבדיל אתכם, כדי שהפוסטים יישמעו כמוכם"><div class="learn"><b>מה מיוחד</b>'+
+        '<div class="pt">'+chk+'<span>בלי קבלני משנה, אותם אנשים מהתחלה ועד הסוף</span></div>'+
+        '<div class="pt">'+chk+'<span>הבית נשאר נקי בסוף כל יום</span></div>'+
+        '<div class="pt">'+chk+'<span>הצעת מחיר בכתב, בלי הפתעות</span></div></div></mark>'+
+      '<mark class="tg" data-n="4" data-t="איך הלקוחות יגיעו אליכם"><div class="learn ct"><b>יצירת קשר</b>'+
+        row(PH_,'050-1234567')+row(WEB,'alon-shiputzim.co.il')+row(IG,'@alon.shiputzim')+'</div></mark></div>';
+  }
+  var M=[
+    ['a','היי אלון, כאן נעם. אני הסוכן שיפרסם בשבילך בפייסבוק, בקבוצות שבהן הלקוחות שלך כבר מחפשים. אני לא מעלה שום דבר בלי שתאשר.'],
+    ['a','ספר לי על העסק איך שנוח לך: אפשר להקליד, או לשלוח לי הקלטה קולית.'],
+    ['v','0:28'],
+    ['a','אחלה, הבנתי. קבלן שיפוצים בגבעתיים, מטבחים וחדרי רחצה, ועובד גם ברמת גן ובגוש דן. עסק משפחתי, 12 שנה בתחום, והצעת מחיר תמיד בכתב.'],
+    ['card','הכנתי לך כרטיס עסק. תציץ ותגיד לי אם משהו לא מדויק.'],
+    ['a','הכול מוכן. על מה נפרסם קודם?\n1. שיפוץ מטבחים\n2. שיפוץ חדרי רחצה\n3. שיפוץ למשרדים וחנויות'],
+    ['me','1'],
+    ['a','מטבחים, סבבה. שלח לי תמונה מעבודה אחרונה, ואכתוב ממנה פוסט.'],
+    ['ph','סיימתי השבוע מטבח בגבעתיים'],
+    ['a','יפה מאוד. כתבתי ממנה פוסט לקבוצת תושבי גבעתיים.'],
+    ['p','זה הפוסט. הוא לא יעלה עד שתאשר. כתוב ״כן״, ״לא״, או מה לשנות.'],
+    ['me','כן'],
+    ['k','עלה. הנה הפוסט בקבוצה:'],
+    ['a','מחר בערב אשלח לך דוח על איך הלך.']
+  ];
+  root.innerHTML='<div class="mini-head"><i><img class="nm" src="photos/noam.jpg" alt=""></i><b>נעם · סוכן הפרסום</b></div><div class="mini-chat walive"><div class="waslide" id="wasl"></div></div><div class="wa-foot"><span>הודעה</span><i></i></div>'+
+    '<div class="viewer" id="vw1"><div class="vbody" id="vb1"></div></div>';
+  async function walk(t,ms){
+    var ms_=vb.querySelectorAll('mark[data-t]');
+    for(var i=0;i<ms_.length;i++){
+      ms_.forEach(function(x){x.classList.remove('on')});
+      ms_[i].classList.add('on'); await sleep(ms,t);
+    }
+    ms_.forEach(function(x){x.classList.remove('on')}); }
+  var sl=root.querySelector('#wasl'), box=root.querySelector('.walive'), vw=root.querySelector('#vw1'), vb=root.querySelector('#vb1'), list=document.getElementById('annolist1');
+  function lit(n,on){ if(!list) return; var li=list.querySelector('li[data-n="'+n+'"]'); if(li) li.classList[on?'add':'remove']('lit'); }
+  function clearLit(){ if(list) list.querySelectorAll('li.lit').forEach(function(l){l.classList.remove('lit')}); }
+  var token=0;
+  function sleep(ms,t){return new Promise(function(res,rej){setTimeout(function(){t===token?res():rej()},ms/(window.DEMO_SPEED||1))})}
+  var F=window.__chatFollow(box);
+  sl.removeChild=function(n){ F.typH=(n.classList&&n.classList.contains('typing'))?n.offsetHeight:0; return Element.prototype.removeChild.call(this,n); };
+  function msg(kind,text){var d=document.createElement('div'); d.className='msg '+(kind==='a'?'agent':'me'); d.innerHTML=fmt(text)+stamp(kind!=='a'); F.add(sl,d); return d}
+  var WAVE='<svg viewBox="0 0 120 22" class="wv">'+[3,8,14,9,17,11,6,15,19,10,5,13,18,8,4,12,16,9,6,11,15,7,4,9].map(function(h,i){return '<rect x="'+(i*5)+'" y="'+(11-h/2)+'" width="3" height="'+h+'" rx="1.5"/>'}).join('')+'</svg>';
+  function voicemsg(dur){var d=document.createElement('div'); d.className='msg me voice'; d.innerHTML='<span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5 L19 12 L8 19 Z" fill="currentColor"/></svg></span>'+WAVE+'<span class="dur">'+dur+'</span>'+stamp(true); F.add(sl,d); return d}
+  function cardmsg(text){var d=document.createElement('div'); d.className='msg agent imgb'; d.innerHTML='<div class="imgmsg"><div class="thumb">'+card()+'</div><span class="tap"></span></div>'+fmt(text)+stamp(false); F.add(sl,d); return d}
+  function typing(){var ty=document.createElement('div'); ty.className='typing'; ty.innerHTML='<i></i><i></i><i></i>'; F.add(sl,ty); return ty}
+  /* the first post: shown as a picture in the chat while it waits for a yes, then as a link once it is live */
+  function postHTML(){
+    return '<div class="fbpost pimg"><div class="h"><i class="pav"><svg viewBox="0 0 40 40"><use href="#av-alon"/></svg></i>'+
+      '<div class="hn"><b>אלון לוי</b><small>תושבי גבעתיים · עכשיו · <svg class="fi g" viewBox="0 0 24 24"><use href="#i-globe"/></svg></small></div>'+
+      '<svg class="fi dots" viewBox="0 0 24 24"><use href="#i-dots"/></svg></div>'+
+      '<div class="body">'+window.__postBody('g')+'</div>'+
+      '<mark class="tg blk" data-n="2" data-t="תמונה אמיתית מהעבודה של אלון"><div class="pphoto"><img src="photos/k1.jpg" alt=""></div></mark>'+
+      '<div class="fbact"><span><svg class="fi" viewBox="0 0 24 24"><use href="#i-like"/></svg>לייק</span><span><svg class="fi" viewBox="0 0 24 24"><use href="#i-comment"/></svg>תגובה</span><span><svg class="fi" viewBox="0 0 24 24"><use href="#i-share"/></svg>שיתוף</span></div></div>';
+  }
+  function liveView(){ return '<div class="fbtop"><span class="bk">\u2039 וואטסאפ</span><span class="lg">facebook</span></div><div class="fbgh">תושבי גבעתיים</div>'+postHTML(); }
+  function phmsg(text){var d=document.createElement('div'); d.className='msg me photo'; d.innerHTML='<div class="ph"><img src="photos/k1.jpg" alt=""></div>'+fmt(text)+stamp(true); F.add(sl,d); return d}
+  function postmsg(text){var d=document.createElement('div'); d.className='msg agent imgb'; d.innerHTML='<div class="imgmsg"><div class="thumb">'+postHTML()+'</div><span class="tap"></span></div>'+fmt(text)+stamp(false); F.add(sl,d); return d}
+  function lkmsg(text){var d=document.createElement('div'); d.className='msg agent lk'; d.innerHTML=fmt(text)+'<div class="lkp"><img src="photos/k1.jpg" alt=""><div><small>facebook.com</small><b>אלון לוי · תושבי גבעתיים</b></div><span class="tap"></span></div><span class="u">facebook.com/groups/givatayim/posts/…</span>'+stamp(false); F.add(sl,d); return d}
+  function stat(m){ if(m[0]==='ph') phmsg(m[1]); else if(m[0]==='p') postmsg(m[1]); else if(m[0]==='k') lkmsg(m[1]); else msg(m[0],m[1]); }
+  function finalState(){
+    clock=9*60+12; sl.innerHTML=''; vw.classList.remove('on'); vw.classList.remove('fbapp'); clearLit();
+    voicemsg('0:28'); cardmsg(M[4][1]); for(var k=5;k<M.length;k++) stat(M[k]);
+  }
+  async function once(t){
+    clock=9*60+12; sl.innerHTML=''; F.reset(); vw.classList.remove('on'); vw.classList.remove('fbapp'); clearLit();
+    for(var i=0;i<M.length;i++){
+      var m=M[i];
+      if(m[0]==='a'||m[0]==='card'||m[0]==='p'||m[0]==='k'){ var ty=typing(); await sleep(i===0?700:1000,t); sl.removeChild(ty); } else if(m[0]==='v'){ await sleep(600,t); await window.__wa.rec(root,2400,sleep,t); } else { await sleep(500,t); await window.__wa.type(root,m[1],sleep,t); }
+      if(m[0]==='card'){
+        var el=cardmsg(m[1]); clearLit();
+        await sleep(1000,t); el.querySelector('.tap').classList.add('on'); await sleep(500,t);
+        vb.innerHTML=card(); vw.classList.add('on'); lit(1,true); await sleep(700,t);
+        await walk(t,1500);
+        await sleep(300,t); vw.classList.remove('on'); clearLit(); await sleep(500,t);
+        continue;
+      }
+      if(m[0]==='ph'){ phmsg(m[1]); await sleep(900,t); continue; }
+      if(m[0]==='p'){
+        var pe=postmsg(m[1]); await sleep(1300,t); pe.querySelector('.tap').classList.add('on'); await sleep(600,t);
+        vb.innerHTML='<div class="pw">'+postHTML()+'</div>'; vw.classList.add('on'); lit(2,true); await sleep(700,t);
+        await walk(t,1700);
+        await sleep(300,t); vw.classList.remove('on'); clearLit(); await sleep(600,t);
+        continue;
+      }
+      if(m[0]==='k'){
+        var ke=lkmsg(m[1]); await sleep(1300,t); ke.querySelector('.tap').classList.add('on'); await sleep(600,t);
+        vb.innerHTML=liveView(); vw.classList.add('fbapp'); vw.classList.add('on'); lit(3,true); await sleep(700,t); await sleep(2600,t); vw.classList.remove('on'); await sleep(450,t); vw.classList.remove('fbapp'); clearLit(); await sleep(500,t);
+        continue;
+      }
+      if(m[0]==='v'){ voicemsg(m[1]); continue; }
+      msg(m[0],m[1]);
+    }
+    await sleep(5000,t);
+  }
+  async function loop(t){ try{ while(t===token){ await once(t); if(t===token) root.dispatchEvent(new CustomEvent('demodone')); } }catch(e){} }
+  root.__restart=function(){token++; loop(token);};
+  finalState();
+  if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ token++; loop(token); } else { token++; finalState(); } });
+  },{threshold:.35}).observe(root);
+})();
+</script><script>
+/* WhatsApp: daily report - what worked, who reached out, and the next campaign (starts only on a yes) */
+(function(){
+  var root=document.getElementById('wanext'); if(!root) return;
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function fmt(t){return esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>')}
+  var TK='<svg class="tk" viewBox="0 0 16 10"><path d="M1 5.2 L4.2 8.4 L10.6 1.4 M6 8 L6.8 8.8 L13.6 1.4" fill="none" stroke="#53bdeb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function stamp(tm,out){ return '<span class="t">'+tm+(out?TK:'')+'</span>'; }
+  /* the weekly summary: three parts, each one lights up with its line in the list */
+  function report(){
+    return '<div class="rpt"><div class="rh"><b>דוח יומי</b><small>היום · 19:00</small></div>'+
+      '<mark class="tg" data-n="1" data-t="מספרים: כמה ראו, כמה הגיבו וכמה ביקשו הצעה"><div class="learn"><b>מספרים</b><div class="tiles"><div><b>1,240</b><span>צפיות בפוסטים</span></div><div><b>5</b><span>תגובות</span></div><div><b>2</b><span>פניות להצעה</span></div></div></div></mark>'+
+      '<mark class="tg" data-n="2" data-t="מסקנות: מה עבד ומה פחות, בכל קבוצה"><div class="learn"><b>מסקנות</b><p>4 מתוך 5 התגובות הגיעו מהפוסט האישי לתושבי גבעתיים. כשהפוסט מדבר על השכונה, אנשים מגיבים.</p></div></mark>'+
+      '<mark class="tg" data-n="3" data-t="צעדים להמשך: מה נעם עושה עכשיו"><div class="learn"><b>צעדים להמשך</b><p>1. לכתוב פוסט אישי כזה גם לקבוצה ברמת גן<br>2. להוסיף בו הצעת מחיר בכתב</p></div></mark></div>';
+  }
+  var M=[
+    ['d','היום'],
+    ['r','19:00','הסיכום של היום מוכן, תציץ.'],
+    ['a','19:01','שמתי לב שהפוסט האישי לשכונה הביא הכי הרבה תגובות. אז כתבתי כזה גם לקבוצה ברמת גן.'],
+    ['p','19:05','הנה הפוסט לקבוצת תושבי רמת גן. לפרסם?',0],
+    ['u','19:09','תוסיף שהצעת המחיר בלי עלות'],
+    ['p','19:10','סגור, הוספתי. לפרסם?',1],
+    ['u','19:10','כן'],
+    ['k','19:11','עלה, הנה הפוסט בקבוצה:'],
+    ['a','19:12','מחר בערב אעדכן איך הלך.']
+  ];
+  /* the post Noam wrote for the neighbours: first draft, then with the change Alon asked for */
+  function postHTML(v){
+    return '<div class="fbpost pimg"><div class="h"><i class="pav"><svg viewBox="0 0 40 40"><use href="#av-alon"/></svg></i>'+
+      '<div class="hn"><b>אלון לוי</b><small>תושבי רמת גן · עכשיו · <svg class="fi g" viewBox="0 0 24 24"><use href="#i-globe"/></svg></small></div>'+
+      '<svg class="fi dots" viewBox="0 0 24 24"><use href="#i-dots"/></svg></div>'+
+      '<div class="body">'+window.__postBody('r',v)+'</div>'+
+      '<div class="pphoto"><img src="photos/k3.jpg" alt=""></div>'+
+      '<div class="fbact"><span><svg class="fi" viewBox="0 0 24 24"><use href="#i-like"/></svg>לייק</span><span><svg class="fi" viewBox="0 0 24 24"><use href="#i-comment"/></svg>תגובה</span><span><svg class="fi" viewBox="0 0 24 24"><use href="#i-share"/></svg>שיתוף</span></div></div>';
+  }
+  function liveView(){
+    return '<div class="fbtop"><span class="bk">\u2039 וואטסאפ</span><span class="lg">facebook</span></div><div class="fbgh">תושבי רמת גן</div>'+postHTML(1);
+  }
+  root.innerHTML='<div class="mini-head"><i><img class="nm" src="photos/noam.jpg" alt=""></i><b>נעם · סוכן הפרסום</b></div><div class="mini-chat walive"><div class="waslide" id="wns"></div></div><div class="wa-foot"><span>הודעה</span><i></i></div>'+
+    '<div class="viewer" id="vw5"><div class="vbody" id="vb5"></div></div>';
+  async function walk(t,ms,sel){
+    var ms_=vb.querySelectorAll(sel||'mark[data-t]');
+    for(var i=0;i<ms_.length;i++){
+      ms_.forEach(function(x){x.classList.remove('on')});
+      ms_[i].classList.add('on'); if(!sel) lit(i+1,true);
+      await sleep(ms,t); clearLit();
+    }
+    ms_.forEach(function(x){x.classList.remove('on')}); }
+  var sl=root.querySelector('#wns'), box=root.querySelector('.walive'), vw=root.querySelector('#vw5'), vb=root.querySelector('#vb5'), list=document.getElementById('annolist5');
+  function lit(n,on){ if(!list) return; var li=list.querySelector('li[data-n="'+n+'"]'); if(li) li.classList[on?'add':'remove']('lit'); }
+  function clearLit(){ if(list) list.querySelectorAll('li.lit').forEach(function(l){l.classList.remove('lit')}); }
+  var token=0;
+  function sleep(ms,t){return new Promise(function(res,rej){setTimeout(function(){t===token?res():rej()},ms/(window.DEMO_SPEED||1))})}
+  var F=window.__chatFollow(box);
+  sl.removeChild=function(n){ F.typH=(n.classList&&n.classList.contains('typing'))?n.offsetHeight:0; return Element.prototype.removeChild.call(this,n); };
+  function add(m){
+    var d=document.createElement('div');
+    if(m[0]==='d'){ d.className='datechip'; d.textContent=m[1]; }
+    else if(m[0]==='r'){ d.className='msg agent imgb'; d.innerHTML='<div class="imgmsg"><div class="thumb">'+report()+'</div><span class="tap"></span></div>'+fmt(m[2])+stamp(m[1]); }
+    else if(m[0]==='u'){ d.className='msg me'; d.innerHTML=fmt(m[2])+stamp(m[1],true); }
+    else if(m[0]==='p'){ d.className='msg agent imgb'; d.innerHTML='<div class="imgmsg"><div class="thumb">'+postHTML(m[3])+'</div><span class="tap"></span></div>'+fmt(m[2])+stamp(m[1]); }
+    else if(m[0]==='k'){ d.className='msg agent lk'; d.innerHTML=fmt(m[2])+'<div class="lkp"><img src="photos/k3.jpg" alt=""><div><small>facebook.com</small><b>אלון לוי · תושבי רמת גן</b></div><span class="tap"></span></div><span class="u">facebook.com/groups/ramatgan/posts/…</span>'+stamp(m[1]); }
+    else { d.className='msg agent'; d.innerHTML=fmt(m[2])+stamp(m[1]); }
+    F.add(sl,d); return d;
+  }
+  function typing(){var ty=document.createElement('div'); ty.className='typing'; ty.innerHTML='<i></i><i></i><i></i>'; F.add(sl,ty); return ty}
+  function finalState(){ sl.innerHTML=''; vw.classList.remove('on'); vw.classList.remove('fbapp'); clearLit(); M.forEach(add); }
+  async function once(t){
+    sl.innerHTML=''; F.reset(); vw.classList.remove('on'); vw.classList.remove('fbapp'); clearLit();
+    for(var i=0;i<M.length;i++){
+      var m=M[i];
+      if(m[0]==='d'){ await sleep(900,t); add(m); continue; }
+      await sleep(700,t);
+      if(m[0]==='u'){ await sleep(300,t); await window.__wa.type(root,m[2],sleep,t); add(m); await sleep(900,t); continue; }
+      var ty=typing(); await sleep(Math.min(2200,900+m[2].length*9),t); sl.removeChild(ty); var el=add(m);
+      if(m[0]==='r'){
+        await sleep(1500,t); el.querySelector('.tap').classList.add('on'); await sleep(700,t);
+        vb.innerHTML=report(); vw.classList.add('on'); await sleep(900,t);
+        await walk(t,2000);
+        await sleep(900,t); vw.classList.remove('on'); clearLit(); await sleep(700,t);
+        continue;
+      }
+      if(m[0]==='p'){
+        await sleep(1200,t); el.querySelector('.tap').classList.add('on'); await sleep(600,t);
+        vb.innerHTML='<div class="pw">'+postHTML(m[3])+'</div>'; vw.classList.add('on'); await sleep(700,t);
+        if(m[3]) await walk(t,2600,'.newtxt[data-t]'); else await walk(t,1200);
+        await sleep(300,t); vw.classList.remove('on'); await sleep(600,t);
+        continue;
+      }
+      if(m[0]==='k'){
+        await sleep(1200,t); el.querySelector('.tap').classList.add('on'); await sleep(600,t);
+        vb.innerHTML=liveView(); vw.classList.add('fbapp'); vw.classList.add('on'); await sleep(700,t); await sleep(2400,t); vw.classList.remove('on'); await sleep(450,t); vw.classList.remove('fbapp'); await sleep(500,t);
+        continue;
+      }
+      await sleep(1100,t);
+    }
+    await sleep(5000,t);
+  }
+  async function loop(t){ try{ while(t===token){ await once(t); if(t===token) root.dispatchEvent(new CustomEvent('demodone')); } }catch(e){} }
+  root.__restart=function(){token++; loop(token);};
+  finalState();
+  if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ token++; loop(token); } else { token++; finalState(); } });
+  },{threshold:.35}).observe(root);
+})();
+</script><script>
+/* header: mobile menu + highlight the section being read */
+(function(){
+  var top=document.getElementById('topbar'), btn=document.getElementById('menuBtn'), nav=document.getElementById('nav');
+  if(!top||!btn||!nav) return;
+  function set(open){ top.classList.toggle('open',open); btn.setAttribute('aria-expanded',open?'true':'false'); }
+  btn.addEventListener('click',function(){ set(!top.classList.contains('open')); });
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A') set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+  top.addEventListener('click',function(e){ if(e.target===top) set(false); });
+  if(!('IntersectionObserver' in window)) return;
+  var links={}; nav.querySelectorAll('a').forEach(function(a){ links[a.getAttribute('href').slice(1)]=a; });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ var a=links[e.target.id]; if(!a) return;
+      if(e.isIntersecting){ nav.querySelectorAll('a.on').forEach(function(x){x.classList.remove('on')}); a.classList.add('on'); } });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(links).forEach(function(id){ var el=document.getElementById(id); if(el) io.observe(el); });
+})();
+</script><script>
+/* count the four numbers up once when they come into view */
+(function(){
+  var cells=document.querySelectorAll('.cu'); if(!cells.length) return;
+  if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window)) return;
+  function run(el){
+    var to=parseFloat(el.getAttribute('data-to')), dec=parseInt(el.getAttribute('data-dec'),10)||0, t0=null, dur=1400;
+    function step(t){ if(t0===null) t0=t; var k=Math.min(1,(t-t0)/dur); k=1-Math.pow(1-k,3); el.textContent=(to*k).toFixed(dec); if(k<1) requestAnimationFrame(step); else el.textContent=to.toFixed(dec); }
+    el.textContent=(0).toFixed(dec); requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(e.target); io.unobserve(e.target); } }); },{threshold:.6});
+  cells.forEach(function(c){ io.observe(c); });
+})();
+</script><script>
+/* comparison: pick which alternative to show next to Noam (mobile) */
+(function(){
+  var tabs=document.querySelector('.cmp-tabs'), cmp=document.getElementById('cmp'); if(!tabs||!cmp) return;
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    tabs.querySelectorAll('button').forEach(function(x){ var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on?'true':'false'); });
+    cmp.classList.remove('show-1','show-2'); cmp.classList.add('show-'+b.getAttribute('data-s'));
+  });
+})();
+</script>
+<script>
+/* mobile live note: mirrors the highlighted point of the list above each mockup */
+(function(){
+  document.querySelectorAll('.anno-list').forEach(function(list){
+    var chap=list.closest('.chap'); if(!chap) return;
+    var vis=chap.querySelector('.chap-visual'); if(!vis) return;
+    var note=document.createElement('div'); note.className='live-note'; note.setAttribute('aria-live','polite');
+    vis.insertBefore(note,vis.firstChild);
+    function items(){return Array.prototype.slice.call(list.querySelectorAll('li'))}
+    function render(){
+      var on=list.querySelector('li.lit');
+      if(on){
+        note.classList.add('on');
+        note.innerHTML='<div class="ln-act"><i>'+on.getAttribute('data-n')+'</i><div>'+on.innerHTML+'</div></div>';
+      } else {
+        note.classList.remove('on');
+        note.innerHTML='<div class="ln-idle">'+items().map(function(li){var b=li.querySelector('b');return '<span><i>'+li.getAttribute('data-n')+'</i>'+(b?b.textContent:'')+'</span>'}).join('')+'</div>';
+      }
+    }
+    render();
+    new MutationObserver(render).observe(list,{attributes:true,subtree:true,attributeFilter:['class']});
+  });
+})();
+</script><script>
+/* mobile: show the first five questions, the rest on tap */
+(function(){
+  var list=document.querySelector('.faq-list'); if(!list||!window.matchMedia('(max-width:600px)').matches) return;
+  var n=list.querySelectorAll('details').length; if(n<=5) return;
+  list.classList.add('short');
+  var b=document.createElement('button'); b.type='button'; b.className='faq-more'; b.textContent='עוד '+(n-5)+' שאלות';
+  b.addEventListener('click',function(){ list.classList.remove('short'); });
+  list.parentNode.insertBefore(b,list.nextSibling);
+})();
+</script>
+<script>
+/* mobile: plans are a swipeable row with position dots */
+(function(){
+  var row=document.querySelector('.plans'); if(!row||!window.matchMedia('(max-width:600px)').matches) return;
+  var cards=row.querySelectorAll('.plan2'); if(cards.length<2) return;
+  var dots=document.createElement('div'); dots.className='plan-dots'; dots.setAttribute('aria-hidden','true');
+  dots.innerHTML=Array.prototype.map.call(cards,function(){return '<i></i>'}).join('');
+  row.parentNode.insertBefore(dots,row.nextSibling);
+  var d=dots.querySelectorAll('i');
+  function upd(){
+    var c=row.getBoundingClientRect().left+row.clientWidth/2;
+    var list=Array.prototype.map.call(cards,function(el){ var r=el.getBoundingClientRect(); return {x:r.left+r.width/2}; });
+    var order=list.slice().sort(function(m,n){ return n.x-m.x; });   /* RTL: the card on the right is first */
+    var best=0, bd=1e9;
+    order.forEach(function(it,i){ var dd=Math.abs(it.x-c); if(dd<bd){bd=dd;best=i;} });
+    Array.prototype.forEach.call(d,function(x,i){ x.classList.toggle('on',i===best); });
+  }
+  row.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
+})();
+</script>
+<script>
+(function(){
+  var cs=document.querySelectorAll('.chap'); if(!cs.length) return;
+  if(!('IntersectionObserver' in window)){for(var i=0;i<cs.length;i++)cs[i].classList.add('seen');return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}});},{rootMargin:'-35% 0px -35% 0px'});
+  for(var i=0;i<cs.length;i++)io.observe(cs[i]);
+})();
+</script>
+<!-- Cookies: the choice is a first-party cookie (collabo_consent = all | necessary | reject, 180 days). The Meta Pixel is loaded only on "all"; until then nothing
+     is sent to Meta and the tracking stub above stays silent. "Necessary" is only the cookie that remembers the choice. See privacy.html, section 2. -->
+<div id="cookieBar" class="cookie-bar" role="region" aria-label="הגדרות עוגיות" hidden>
+  <p>האתר משתמש בעוגיות. עוגייה הכרחית אחת שומרת את הבחירה שלכם. בהסכמתכם נשתמש גם בפיקסלים של מטא (פייסבוק/אינסטגרם) ושל טיקטוק, שמודדים את הפרסום שלנו. <a href="/privacy.html#cookies">פרטים</a></p>
+  <div class="cookie-actions"><button type="button" data-consent="all">אישור הכול</button><button type="button" data-consent="necessary">רק הכרחיות</button><button type="button" data-consent="reject">דחייה</button></div>
+</div>
+<script>
+(function () {
+  var NAME = 'collabo_consent', PIXEL = '1746141043160432', TTPIXEL = 'DBSPAD3C77UCTIOTD3H0', box = document.getElementById('cookieBar');
+  function get() { var m = document.cookie.match(/(?:^|; )collabo_consent=([^;]*)/); return m ? m[1] : null; }
+  function set(v) { document.cookie = NAME + '=' + v + '; max-age=' + 180 * 24 * 3600 + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); }
+  function load() {
+    if (window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL); fbq('track', 'PageView');
+    // TikTok Pixel (loaded on the same consent as Meta)
+    !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=r;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript";n.async=!0;n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+    ttq.load(TTPIXEL); ttq.page();}(window, document, 'ttq');
+  }
+  var v = get();
+  if (v === 'all') load(); else if (v !== 'necessary' && v !== 'reject') box.hidden = false;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-consent]'); if (!b) return;
+    var choice = b.getAttribute('data-consent'); set(choice); box.hidden = true;
+    if (choice === 'all') load(); else if (window.fbq) location.reload();   // consent withdrawn while the pixel was loaded: a clean page without it
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest('.cookie-settings')) { e.preventDefault(); box.hidden = false; } });
+})();
+</script>
+</body>
+</html>
